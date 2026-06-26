@@ -919,7 +919,32 @@
       globalLoading.classList.remove('active');
     };
 
-    // Helper: fetch with CORS proxy - multiple fallback proxies
+    // Helper: Check if running on Vercel (production) or localhost
+    const isOnVercel = !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1') && !window.location.protocol.startsWith('file');
+
+    // Helper: fetch Roblox API qua Vercel proxy (khi đã deploy)
+    async function fetchViaVercelProxy(action, options = {}) {
+      let url = `/api/roblox-proxy?action=${action}`;
+      if (options.id) url += `&id=${options.id}`;
+
+      const fetchOpts = { method: options.method || 'GET' };
+      if (options.body) {
+        fetchOpts.method = 'POST';
+        fetchOpts.headers = { 'Content-Type': 'application/json' };
+        fetchOpts.body = options.body;
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+      fetchOpts.signal = controller.signal;
+
+      const res = await fetch(url, fetchOpts);
+      clearTimeout(timeoutId);
+      if (!res.ok) throw new Error(`Vercel proxy lỗi: ${res.status}`);
+      return await res.json();
+    }
+
+    // Helper: fetch with CORS proxy - multiple fallback proxies (dùng khi chạy local)
     async function fetchWithProxy(url, options = {}) {
       const isPost = options.method && options.method.toUpperCase() === 'POST';
 
@@ -1021,14 +1046,27 @@
       rbxStatus.style.color = "#fcc419";
 
       try {
-        // Step 1: Get user ID from username via POST
-        const searchData = await fetchWithProxy("https://users.roblox.com/v1/usernames/users", {
-          method: "POST",
-          body: JSON.stringify({
-            usernames: [username],
-            excludeBannedUsers: true
-          })
-        });
+        let searchData, userData;
+
+        if (isOnVercel) {
+          // ===== TRÊN VERCEL: Dùng Serverless proxy riêng =====
+          searchData = await fetchViaVercelProxy('search', {
+            method: 'POST',
+            body: JSON.stringify({
+              usernames: [username],
+              excludeBannedUsers: true
+            })
+          });
+        } else {
+          // ===== TRÊN LOCAL: Dùng CORS proxy bên ngoài =====
+          searchData = await fetchWithProxy("https://users.roblox.com/v1/usernames/users", {
+            method: "POST",
+            body: JSON.stringify({
+              usernames: [username],
+              excludeBannedUsers: true
+            })
+          });
+        }
 
         if (!searchData.data || searchData.data.length === 0) {
           throw new Error("Không tìm thấy user \"" + username + "\" trên Roblox. Kiểm tra lại tên!");
@@ -1037,8 +1075,11 @@
 
         rbxStatus.textContent = "⏳ Đang đọc Bio của " + username + "...";
 
-        // Step 2: Get user bio via GET
-        const userData = await fetchWithProxy(`https://users.roblox.com/v1/users/${userId}`);
+        if (isOnVercel) {
+          userData = await fetchViaVercelProxy('getuser', { id: userId });
+        } else {
+          userData = await fetchWithProxy(`https://users.roblox.com/v1/users/${userId}`);
+        }
 
         const bio = userData.description || "";
         if (bio.includes(code)) {
