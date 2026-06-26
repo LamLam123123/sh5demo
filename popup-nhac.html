@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SH5 Music Player</title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+  <style>
+    body {
+      margin: 0; padding: 0;
+      background: #0a0a0a; color: #fff;
+      font-family: monospace;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100vh; overflow: hidden;
+      -webkit-app-region: drag; /* Cho phép kéo thả nếu là app electron, trên web thì bình thường */
+    }
+    .disc-wrapper {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      border: 3px solid rgba(81, 207, 102, 0.4);
+      margin-bottom: 20px;
+      overflow: hidden;
+      animation: spin 4s linear infinite;
+      box-shadow: 0 0 20px rgba(81, 207, 102, 0.2);
+    }
+    .disc-wrapper.paused {
+      animation-play-state: paused;
+    }
+    .disc-wrapper img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .controls button {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; border-radius: 8px;
+      padding: 10px 20px; cursor: pointer;
+      font-weight: bold; transition: 0.2s;
+    }
+    .controls button:hover { background: rgba(255,255,255,0.2); }
+    .info { font-size: 12px; color: #888; margin-top: 15px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="disc-wrapper paused" id="ui-disc">
+    <img src="disc.jpg" onerror="this.src='sh5.jpg'">
+  </div>
+  <div class="controls">
+    <button id="btn-play">BẬT NHẠC</button>
+  </div>
+  <div class="info">Đừng đóng cửa sổ này để duy trì nhạc!<br>Trang chính sẽ hiện hiệu ứng sóng trắng.</div>
+
+  <audio id="audio" src="nhac.mp3" loop crossorigin="anonymous"></audio>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const btnPlay = document.getElementById('btn-play');
+    const uiDisc = document.getElementById('ui-disc');
+    
+    // Broadcast Channel kết nối với các trang HTML
+    const bc = new BroadcastChannel('sh5_music_channel');
+
+    let audioCtx, analyser, dataArray;
+    let isInitialized = false;
+
+    function initAudio() {
+      if (isInitialized) return;
+      isInitialized = true;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+    }
+
+    function togglePlay() {
+      if (!isInitialized) initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+      if (audio.paused) {
+        audio.play().then(() => {
+          btnPlay.textContent = "TẠM DỪNG";
+          uiDisc.classList.remove('paused');
+          localStorage.setItem('sh5_music_status', 'playing');
+          bc.postMessage({ type: 'status', playing: true });
+        });
+      } else {
+        audio.pause();
+        btnPlay.textContent = "TIẾP TỤC";
+        uiDisc.classList.add('paused');
+        localStorage.setItem('sh5_music_status', 'paused');
+        bc.postMessage({ type: 'status', playing: false });
+      }
+    }
+
+    btnPlay.addEventListener('click', togglePlay);
+
+    // Tự động báo trạng thái hiện tại khi mới mở popup
+    bc.postMessage({ type: 'status', playing: !audio.paused });
+
+    // Vòng lặp gửi dữ liệu sóng nhạc (bass) liên tục cho các trang gốc
+    function broadcastLoop() {
+      if (isInitialized && !audio.paused) {
+        analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for (let i = 0; i < 8; i++) sum += dataArray[i];
+        let bass = sum / 8 / 255;
+        
+        bc.postMessage({ type: 'bass', val: bass });
+      }
+      // Dùng setTimeout 30ms (khoảng 33fps) để truyền cho bên kia, tránh quá tải khi thu nhỏ popup
+      setTimeout(broadcastLoop, 30);
+    }
+
+    // Bắt đầu ngay cả khi chưa bật nhạc (để đợi)
+    broadcastLoop();
+
+    // Báo cho cửa sổ chính là popup đã sẵn sàng
+    bc.postMessage({ type: 'popup_ready' });
+
+    let wasPlayingBeforePersonalMusic = false;
+    bc.onmessage = (event) => {
+      const data = event.data;
+      if (data.type === 'personal_music') {
+        if (data.playing) {
+          if (!audio.paused) {
+             wasPlayingBeforePersonalMusic = true;
+             audio.pause();
+             btnPlay.textContent = "TIẾP TỤC";
+             uiDisc.classList.add('paused');
+             bc.postMessage({ type: 'status', playing: false });
+          } else {
+             wasPlayingBeforePersonalMusic = false;
+          }
+        } else {
+          if (wasPlayingBeforePersonalMusic && audio.paused) {
+             togglePlay(); // tự động bật lại nhạc nền
+          }
+        }
+      }
+    };
+    
+    // Nếu có localStorage nói là phải play thì tự động play thử
+    if (localStorage.getItem('sh5_music_status') === 'playing') {
+       togglePlay();
+    }
+  </script>
+</body>
+</html>

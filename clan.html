@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GUNSFAKE - Quản lý Clan, Xếp hạng người chơi và Clan">
+  <title>CLan</title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Oswald', sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #666;
+    }
+
+    /* ===== NAVS ===== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1000;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #333, #555);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-account-text {
+      font-family: 'Playwrite VN', cursive;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.2s;
+    }
+
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #444, #666);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .nav-close {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 18px;
+      margin-left: 8px;
+    }
+
+    .nav-close:hover {
+      color: #fff;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1000;
+    }
+
+    .music-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: conic-gradient(#333, #555, #333);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin-disc 4s linear infinite;
+      position: relative;
+    }
+
+    .music-disc::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #000;
+      position: absolute;
+    }
+
+    @keyframes spin-disc {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===== MAIN ===== */
+    .main-content {
+      padding-top: 80px;
+      padding-bottom: 70px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: 'Oswald';
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-content {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Restricted message */
+    .restricted-msg {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: 'Cascadia Mono';
+      margin-top: 40px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    /* ===== CLAN STYLES ===== */
+    .clan-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .clan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .clan-header-title {
+      font-size: 22px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clan-header-title i {
+      color: #22c55e;
+    }
+
+    .btn-create-clan {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.12);
+      color: #22c55e;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-create-clan:hover {
+      background: rgba(34, 197, 94, 0.25);
+      border-color: #22c55e;
+    }
+
+    .clan-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .clan-card:hover {
+      border-color: rgba(34, 197, 94, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .clan-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .clan-name {
+      font-size: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clan-name i {
+      color: #22c55e;
+      font-size: 16px;
+    }
+
+    .clan-owner-badge {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: #22c55e;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .clan-members-title {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .clan-member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .clan-member-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .clan-member-email {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clan-member-email i {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 11px;
+    }
+
+    .btn-clan-remove {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      background: transparent;
+      color: rgba(255, 107, 107, 0.4);
+      cursor: pointer;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .btn-clan-remove:hover {
+      background: rgba(255, 107, 107, 0.15);
+      color: #ff6b6b;
+    }
+
+    .clan-add-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .clan-add-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .clan-add-input:focus {
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .clan-add-input::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-clan-add {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      background: rgba(34, 197, 94, 0.12);
+      color: #22c55e;
+      font-family: 'Oswald';
+      font-size: 13px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-clan-add:hover {
+      background: rgba(34, 197, 94, 0.25);
+    }
+
+    .clan-empty {
+      text-align: center;
+      padding: 40px;
+      color: rgba(255, 255, 255, 0.3);
+      font-family: 'Cascadia Mono';
+      font-size: 13px;
+    }
+
+    .clan-empty i {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Clan Create Modal */
+    .clan-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clan-modal-overlay.active {
+      display: flex;
+    }
+
+    .clan-modal-box {
+      background: #111;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .clan-modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 20px;
+      background: none;
+      border: none;
+    }
+
+    .clan-modal-close:hover {
+      color: #fff;
+    }
+
+    .form-label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #fff;
+      color: #000;
+      padding: 15px;
+      font-family: 'Oswald';
+      font-size: 18px;
+      text-transform: uppercase;
+      font-weight: bold;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #ccc;
+    }
+
+    /* ===== LEADERBOARD STYLES ===== */
+    .leaderboard-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .leaderboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .leaderboard-title {
+      font-size: 22px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .leaderboard-title i {
+      color: #fcc419;
+    }
+
+    /* Add player form */
+    .add-player-form {
+      display: none;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .add-player-form.visible {
+      display: flex;
+    }
+
+    .add-player-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .add-player-field label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .add-player-field input,
+    .add-player-field select {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .add-player-field input:focus,
+    .add-player-field select:focus {
+      border-color: rgba(252, 196, 25, 0.5);
+    }
+
+    .add-player-field select {
+      background: #111;
+    }
+
+    .btn-add-player {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(252, 196, 25, 0.4);
+      background: rgba(252, 196, 25, 0.12);
+      color: #fcc419;
+      font-family: 'Oswald';
+      font-size: 13px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-add-player:hover {
+      background: rgba(252, 196, 25, 0.25);
+    }
+
+    .btn-toggle-add {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(252, 196, 25, 0.3);
+      background: rgba(252, 196, 25, 0.1);
+      color: #fcc419;
+      font-family: 'Oswald';
+      font-size: 13px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-toggle-add.visible {
+      display: flex;
+    }
+
+    .btn-toggle-add:hover {
+      background: rgba(252, 196, 25, 0.2);
+    }
+
+    /* Leaderboard table */
+    .lb-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+    }
+
+    .lb-table th {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: 'Cascadia Mono', monospace;
+    }
+
+    .lb-table th:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+
+    .lb-table th:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+
+    .lb-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+
+    .lb-row:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .lb-row.dragging {
+      opacity: 0.5;
+      background: rgba(252, 196, 25, 0.1);
+    }
+
+    .lb-row.drag-over {
+      border-top: 2px solid #fcc419;
+    }
+
+    .lb-row td {
+      padding: 14px 16px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      vertical-align: middle;
+    }
+
+    .lb-row td:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+
+    .lb-row td:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+
+    .rank-num {
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Oswald';
+      color: #fff;
+      width: 40px;
+      text-align: center;
+    }
+
+    .rank-num.gold {
+      color: #ffd700;
+    }
+
+    .rank-num.silver {
+      color: #c0c0c0;
+    }
+
+    .rank-num.bronze {
+      color: #cd7f32;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Cascadia Mono', monospace;
+    }
+
+    .stage-1 {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #ffd700;
+    }
+
+    .stage-2 {
+      background: rgba(99, 207, 255, 0.12);
+      border: 1px solid rgba(99, 207, 255, 0.3);
+      color: #63cfff;
+    }
+
+    .stage-3 {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: 'Cascadia Mono', monospace;
+      text-transform: uppercase;
+    }
+
+    .rank-high {
+      background: rgba(255, 107, 107, 0.12);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      color: #ff6b6b;
+    }
+
+    .rank-mid {
+      background: rgba(252, 196, 25, 0.12);
+      border: 1px solid rgba(252, 196, 25, 0.3);
+      color: #fcc419;
+    }
+
+    .rank-low {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .drag-handle {
+      cursor: grab;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 14px;
+      transition: color 0.2s;
+      padding: 4px;
+    }
+
+    .drag-handle:hover {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .btn-remove-player {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      background: transparent;
+      color: rgba(255, 107, 107, 0.4);
+      cursor: pointer;
+      font-size: 11px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .btn-remove-player.visible {
+      display: flex;
+    }
+
+    .btn-remove-player:hover {
+      background: rgba(255, 107, 107, 0.15);
+      color: #ff6b6b;
+    }
+
+    .player-name-cell {
+      font-weight: 600;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .lb-empty {
+      text-align: center;
+      padding: 40px;
+      color: rgba(255, 255, 255, 0.3);
+      font-family: 'Cascadia Mono';
+      font-size: 13px;
+    }
+
+    .lb-empty i {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Top Clan specific */
+    .top-clan-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s;
+    }
+
+    .top-clan-row:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .top-clan-row.dragging {
+      opacity: 0.5;
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .top-clan-row.drag-over {
+      border-top: 2px solid #22c55e;
+    }
+
+    .top-clan-rank {
+      font-size: 20px;
+      font-weight: 700;
+      font-family: 'Oswald';
+      width: 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .top-clan-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .top-clan-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .top-clan-name {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex: 1;
+    }
+
+    .top-clan-owner {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ===== TAB 4: STAGE ===== */
+    .stage-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .stage-col {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-col-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stage-1-title {
+      color: #ffd700;
+    }
+
+    .stage-2-title {
+      color: #63cfff;
+    }
+
+    .stage-3-title {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .stage-player-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .stage-player-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .stage-player-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    /* ===== AUTOCOMPLETE DROPDOWN ===== */
+    .autocomplete-wrapper {
+      position: relative;
+      flex: 2;
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0 0 10px 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .autocomplete-list.visible {
+      display: block;
+    }
+
+    .autocomplete-item {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .autocomplete-item:hover {
+      background: rgba(252, 196, 25, 0.12);
+    }
+
+    .autocomplete-item img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .autocomplete-item .ac-name {
+      font-weight: 600;
+    }
+
+    .autocomplete-item .ac-email {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-left: auto;
+    }
+
+    .autocomplete-no-result {
+      padding: 12px 14px;
+      text-align: center;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ===== GUIDEBOOK ICON ===== */
+    .guidebook-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(252, 196, 25, 0.1);
+      border: 1px solid rgba(252, 196, 25, 0.3);
+      color: #fcc419;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .guidebook-btn:hover {
+      background: rgba(252, 196, 25, 0.25);
+      transform: scale(1.1);
+      color: #fff;
+    }
+
+    /* ===== GUIDEBOOK MODAL ===== */
+    .guidebook-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guidebook-overlay.active {
+      display: flex;
+    }
+
+    .guidebook-box {
+      background: #111;
+      border: 1px solid rgba(252, 196, 25, 0.2);
+      border-radius: 24px;
+      width: 95%;
+      max-width: 700px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .guidebook-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .guidebook-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fcc419;
+    }
+
+    .guidebook-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .guidebook-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .guidebook-tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .guidebook-tab {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+
+    .guidebook-tab.active {
+      color: #fcc419;
+      border-bottom-color: #fcc419;
+      background: rgba(252, 196, 25, 0.05);
+    }
+
+    .guidebook-tab:hover:not(.active) {
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .guidebook-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .guidebook-content {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.8;
+    }
+
+    .guidebook-content img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 12px 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .guidebook-content h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      color: #fff;
+      margin: 20px 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .guidebook-content p {
+      margin-bottom: 12px;
+    }
+
+    .guidebook-content ul,
+    .guidebook-content ol {
+      margin-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .guidebook-content li {
+      margin-bottom: 6px;
+    }
+
+    .guidebook-content a {
+      color: #fcc419;
+      text-decoration: underline;
+    }
+
+    .guidebook-content .update-item {
+      padding: 16px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+    }
+
+    .guidebook-content .update-date {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 6px;
+    }
+
+    .guidebook-content .update-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      color: #fcc419;
+      margin-bottom: 6px;
+    }
+
+    .guidebook-empty {
+      text-align: center;
+      padding: 40px;
+      color: rgba(255, 255, 255, 0.25);
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+    }
+
+    .guidebook-empty i {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Admin edit button for guidebook */
+    .guidebook-admin-bar {
+      display: none;
+      padding: 12px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .guidebook-admin-bar.visible {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .btn-edit-guide {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(252, 196, 25, 0.3);
+      background: rgba(252, 196, 25, 0.1);
+      color: #fcc419;
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-edit-guide:hover {
+      background: rgba(252, 196, 25, 0.2);
+    }
+
+    /* Guidebook edit modal */
+    .guide-edit-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 4000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-edit-overlay.active {
+      display: flex;
+    }
+
+    .guide-edit-box {
+      background: #111;
+      border: 1px solid rgba(252, 196, 25, 0.2);
+      border-radius: 20px;
+      width: 95%;
+      max-width: 600px;
+      padding: 30px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .guide-edit-box h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      text-transform: uppercase;
+      color: #fcc419;
+      margin-bottom: 16px;
+    }
+
+    .guide-textarea {
+      width: 100%;
+      min-height: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 14px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      resize: vertical;
+      transition: 0.3s;
+    }
+
+    .guide-textarea:focus {
+      border-color: rgba(252, 196, 25, 0.5);
+    }
+
+    .guide-hint {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .guide-edit-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    .btn-guide-save {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      background: #fcc419;
+      color: #000;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-guide-save:hover {
+      background: #e6b317;
+    }
+
+    .btn-guide-cancel {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-guide-cancel:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    /* Global loading */
+    #global-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0a0a0c;
+      z-index: 99999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: "Oswald", sans-serif;
+    }
+
+    #global-loading.active {
+      display: flex;
+    }
+
+    @media (max-width: 600px) {
+      .top-nav {
+        padding: 0 14px;
+      }
+
+      .nav-links {
+        overflow-x: auto;
+        white-space: nowrap;
+        max-width: 140px;
+        padding-bottom: 2px;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .nav-right {
+        flex-shrink: 0;
+      }
+
+      .bottom-left {
+        display: none !important;
+      }
+
+      .tabs {
+        gap: 8px;
+      }
+
+      .tab-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+
+      .add-player-form {
+        flex-direction: column;
+      }
+
+      .add-player-field {
+        width: 100%;
+      }
+
+      .add-player-field input,
+      .add-player-field select {
+        width: 100%;
+      }
+
+      .stage-container {
+        grid-template-columns: 1fr;
+      }
+
+      .guidebook-box {
+        max-width: 100%;
+        border-radius: 16px;
+      }
+
+      .guide-edit-box {
+        max-width: 100%;
+        padding: 20px;
+      }
+    }
+  </style>
+  <script src="global-loading.js"></script>
+
+  <!-- FIREBASE SCRIPTS -->
+  <script type="module">
+    import { app, auth, db, getUserRole, loadRoles } from "./auth.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { doc, getDoc, setDoc, collection, getDocs, updateDoc, deleteDoc, query, where, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    let currentUserRole = null;
+    let currentUser = null;
+    let currentUserProfile = null;
+    let allProfiles = [];
+    let allClans = [];
+    let leaderboardData = [];
+
+    const globalLoading = document.getElementById('global-loading');
+
+    // Toggle Tabs
+    window.switchTab = function (tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+      if (tabId === 'tab-clan') loadClans();
+      if (tabId === 'tab-top') loadLeaderboard();
+      if (tabId === 'tab-top-clan') loadTopClan();
+      if (tabId === 'tab-stage') loadStage();
+    };
+
+    // Handle Auth State
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        document.getElementById('restricted-msg').style.display = 'none';
+        document.getElementById('main-content').style.display = 'flex';
+
+        currentUserRole = await getUserRole(user.email);
+
+        // Load user profile
+        globalLoading.classList.add('active');
+        try {
+          const docRef = doc(db, "profiles", user.uid);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            currentUserProfile = snap.data();
+          }
+
+          // Show admin/staff controls
+          if (currentUserRole === 'admin' || currentUserRole === 'staff') {
+            document.querySelectorAll('.btn-toggle-add').forEach(el => el.classList.add('visible'));
+            document.querySelectorAll('.btn-remove-player').forEach(el => el.classList.add('visible'));
+            document.querySelectorAll('.drag-handle').forEach(el => el.style.display = 'inline');
+          }
+
+          // Load initial tab
+          loadClans();
+        } catch (e) { console.error("Error:", e); }
+        globalLoading.classList.remove('active');
+      } else {
+        currentUser = null;
+        document.getElementById('restricted-msg').style.display = 'block';
+        document.getElementById('main-content').style.display = 'none';
+      }
+    });
+
+    // ===== TAB 1: CLAN LOGIC (migrated from xacthuc.html) =====
+    async function loadClans() {
+      const container = document.getElementById('clan-list');
+      if (!container) return;
+      container.innerHTML = '<p style="color:rgba(255,255,255,0.4);text-align:center;">Đang tải clan...</p>';
+
+      try {
+        if (allProfiles.length === 0) {
+          const profilesSnap = await getDocs(collection(db, "profiles"));
+          allProfiles = [];
+          profilesSnap.forEach((doc) => allProfiles.push({ id: doc.id, ...doc.data() }));
+        }
+
+        const snap = await getDocs(collection(db, "clans"));
+        allClans = [];
+        snap.forEach(d => allClans.push({ id: d.id, ...d.data() }));
+        renderClans();
+      } catch (e) {
+        container.innerHTML = '<p style="color:#ff6b6b;text-align:center;">Lỗi tải dữ liệu clan</p>';
+      }
+    }
+
+    window.deleteClan = async function (clanId) {
+      if (!confirm('Bạn có chắc chắn muốn xóa Clan này không?')) return;
+      globalLoading.classList.add('active');
+      try {
+        await deleteDoc(doc(db, "clans", clanId));
+        allClans = allClans.filter(c => c.id !== clanId);
+        renderClans();
+      } catch (e) {
+        alert('Lỗi xóa clan: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    };
+
+    window.toggleClanMembers = function (clanId) {
+      const list = document.getElementById('clan-member-list-' + clanId);
+      const icon = document.getElementById('clan-member-icon-' + clanId);
+      if (list.style.display === 'none') {
+        list.style.display = 'flex';
+        icon.classList.remove('fa-chevron-down');
+        icon.classList.add('fa-chevron-up');
+      } else {
+        list.style.display = 'none';
+        icon.classList.remove('fa-chevron-up');
+        icon.classList.add('fa-chevron-down');
+      }
+    };
+
+    function renderClans() {
+      const container = document.getElementById('clan-list');
+      const createBtn = document.getElementById('btn-create-clan');
+      if (!container) return;
+
+      if (createBtn) {
+        const userHasClan = currentUser && allClans.some(c => c.ownerEmail && c.ownerEmail.toLowerCase() === currentUser.email.toLowerCase());
+        if ((currentUserRole === 'owner' && !userHasClan) || currentUserRole === 'admin') {
+          createBtn.style.display = 'flex';
+        } else {
+          createBtn.style.display = 'none';
+        }
+      }
+
+      if (allClans.length === 0) {
+        container.innerHTML = '<div class="clan-empty"><i class="fa-solid fa-shield-halved"></i><p>Chưa có clan nào được tạo</p></div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      allClans.forEach(clan => {
+        const isMylan = currentUser && clan.ownerEmail && clan.ownerEmail.toLowerCase() === currentUser.email.toLowerCase();
+        const canManage = isMylan || currentUserRole === 'admin';
+        const tColor = clan.themeColor || '#ffffff';
+
+        const card = document.createElement('div');
+        card.className = 'clan-card';
+
+        const addBtnStyle = `background: transparent; color: ${tColor}; border: 1px solid ${tColor}; opacity: 0.8;`;
+
+        let membersHTML = '';
+        const members = clan.members || [];
+        if (members.length === 0) {
+          membersHTML = '<div style="color:rgba(255,255,255,0.3);font-family:Cascadia Mono;font-size:12px;padding:8px;">Chưa có thành viên</div>';
+        } else {
+          members.forEach((m, idx) => {
+            const rbxU = m.robloxUsername || '';
+            const match = allProfiles.find(p => p.robloxUsername && p.robloxUsername.toLowerCase() === rbxU.toLowerCase());
+            const mAvatar = match && match.avatarURL ? match.avatarURL : 'sh5.jpg';
+
+            membersHTML += `
+              <div class="clan-member-item">
+                <div class="clan-member-email">
+                  <img src="${mAvatar}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;"> 
+                  ${rbxU || m.email}
+                </div>
+                ${canManage ? `<button class="btn-clan-remove" onclick="removeClanMember('${clan.id}', ${idx})" title="Xóa"><i class="fa-solid fa-xmark"></i></button>` : ''}
+              </div>`;
+          });
+        }
+
+        let avatarHTML = `<i class="fa-solid fa-shield-halved" style="color: ${tColor}; font-size: 24px;"></i>`;
+        if (clan.avatarURL) {
+          avatarHTML = `<img src="${clan.avatarURL}" alt="Clan Avatar" style="width:46px;height:46px;object-fit:cover;border-radius:8px;border:1px solid ${tColor}; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">`;
+        }
+
+        card.innerHTML = `
+          <div class="clan-card-header">
+            <div class="clan-name">
+              ${avatarHTML} ${clan.name || 'Clan'}
+              ${canManage ? `<button class="btn-clan-remove" style="margin-left:10px; border-color: rgba(255, 107, 107, 0.4);" onclick="deleteClan('${clan.id}')" title="Xóa Clan"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>
+            <div class="clan-owner-badge" style="color: ${tColor}; border-color: ${tColor}66; background: ${tColor}11;">Owner: ${clan.ownerRoblox || clan.ownerEmail || '?'}</div>
+          </div>
+          <div class="clan-members-title" style="cursor:pointer;" onclick="toggleClanMembers('${clan.id}')">
+            Thành viên (${members.length}) <i id="clan-member-icon-${clan.id}" class="fa-solid fa-chevron-down" style="margin-left: 5px;"></i>
+          </div>
+          <div class="clan-member-list" id="clan-member-list-${clan.id}" style="display:none;">${membersHTML}</div>
+          ${canManage ? `
+            <div class="clan-add-form" style="margin-top:10px;">
+              <input type="text" class="clan-add-input" id="clan-input-${clan.id}" placeholder="Nhập tên Roblox thành viên..." style="border-color: rgba(255,255,255,0.1);">
+              <button class="btn-clan-add" style="${addBtnStyle}" onmouseover="this.style.opacity='1'; this.style.background='${tColor}22';" onmouseout="this.style.opacity='0.8'; this.style.background='transparent';" onclick="addClanMember('${clan.id}')"><i class="fa-solid fa-plus"></i> Thêm</button>
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Create clan
+    window.openCreateClan = function () {
+      document.getElementById('clan-modal').classList.add('active');
+    };
+    window.closeCreateClan = function () {
+      document.getElementById('clan-modal').classList.remove('active');
+    };
+    window.handleCreateClan = async function () {
+      if (!currentUserProfile || !currentUserProfile.robloxUsername) {
+        return alert('Bạn phải cập nhật Username Roblox trong Hồ sơ cá nhân trước khi tạo Clan!');
+      }
+
+      const nameInput = document.getElementById('clan-name-input');
+      const avatarInput = document.getElementById('clan-avatar-input');
+      const colorInput = document.getElementById('clan-color-input');
+      const name = nameInput ? nameInput.value.trim() : '';
+      const avatarURL = avatarInput ? avatarInput.value.trim() : '';
+      const themeColor = colorInput ? colorInput.value : '#ffffff';
+      if (!name) return alert('Vui lòng nhập tên clan!');
+      if (!currentUser) return;
+
+      if (currentUserRole === 'owner') {
+        const existing = allClans.find(c => c.ownerEmail && c.ownerEmail.toLowerCase() === currentUser.email.toLowerCase());
+        if (existing) return alert('Bạn chỉ có thể tạo 1 clan duy nhất!');
+      }
+
+      globalLoading.classList.add('active');
+      try {
+        const clanId = 'clan_' + Date.now();
+        const clanData = {
+          name: name,
+          avatarURL: avatarURL,
+          themeColor: themeColor,
+          ownerEmail: currentUser.email,
+          ownerRoblox: currentUserProfile.robloxUsername,
+          members: [],
+          createdAt: new Date().toISOString()
+        };
+        await setDoc(doc(db, "clans", clanId), clanData);
+        allClans.push({ id: clanId, ...clanData });
+        nameInput.value = '';
+        if (avatarInput) avatarInput.value = '';
+        closeCreateClan();
+        renderClans();
+      } catch (e) {
+        alert('Lỗi tạo clan: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    };
+
+    window.addClanMember = async function (clanId) {
+      if (!currentUserProfile || !currentUserProfile.robloxUsername) {
+        return alert('Bạn cần có Username Roblox trong Hồ sơ cá nhân để thao tác!');
+      }
+      const inputEl = document.getElementById('clan-input-' + clanId);
+      if (!inputEl) return;
+      const robloxName = inputEl.value.trim();
+      if (!robloxName) return alert('Vui lòng nhập Username Roblox!');
+
+      const clan = allClans.find(c => c.id === clanId);
+      if (!clan) return;
+      if (clan.members && clan.members.some(m => m.robloxUsername && m.robloxUsername.toLowerCase() === robloxName.toLowerCase())) {
+        return alert('Thành viên này đã tồn tại trong clan!');
+      }
+
+      globalLoading.classList.add('active');
+      try {
+        const q = query(collection(db, "profiles"), where("robloxUsername", "==", robloxName));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          globalLoading.classList.remove('active');
+          return alert('Không tìm thấy ai có Roblox Username: ' + robloxName);
+        }
+
+        let targetEmail = "";
+        let targetRoblox = "";
+        snap.forEach(docSnap => {
+          targetRoblox = docSnap.data().robloxUsername;
+          targetEmail = docSnap.data().email || "";
+        });
+
+        const newMembers = [...(clan.members || []), { robloxUsername: targetRoblox, email: targetEmail, addedAt: new Date().toISOString() }];
+        await updateDoc(doc(db, "clans", clanId), { members: newMembers });
+        clan.members = newMembers;
+        inputEl.value = '';
+        renderClans();
+
+        const list = document.getElementById('clan-member-list-' + clanId);
+        const icon = document.getElementById('clan-member-icon-' + clanId);
+        if (list && icon) {
+          list.style.display = 'flex';
+          icon.classList.remove('fa-chevron-down');
+          icon.classList.add('fa-chevron-up');
+        }
+
+      } catch (e) {
+        alert('Lỗi: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    };
+
+    window.removeClanMember = async function (clanId, memberIdx) {
+      const clan = allClans.find(c => c.id === clanId);
+      if (!clan || !clan.members) return;
+      if (!confirm('Xóa thành viên ' + (clan.members[memberIdx].robloxUsername || clan.members[memberIdx].email) + '?')) return;
+
+      globalLoading.classList.add('active');
+      try {
+        const newMembers = clan.members.filter((_, i) => i !== memberIdx);
+        await updateDoc(doc(db, "clans", clanId), { members: newMembers });
+        clan.members = newMembers;
+        renderClans();
+      } catch (e) {
+        alert('Lỗi: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    };
+
+    // ===== TAB 2: TOP NGƯỜI CHƠI =====
+    const STAGE_ORDER = { 1: { high: 0, mid: 1, low: 2 }, 2: { high: 3, mid: 4, low: 5 }, 3: { high: 6, mid: 7, low: 8 } };
+
+    function getStageValue(stage, rank) {
+      return STAGE_ORDER[stage]?.[rank] ?? 99;
+    }
+
+    function stageName(s) { return 'Stage ' + s; }
+    function rankName(r) { return r.charAt(0).toUpperCase() + r.slice(1); }
+
+    async function loadLeaderboard() {
+      const tbody = document.getElementById('lb-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);">Đang tải...</td></tr>';
+
+      try {
+        if (allProfiles.length === 0) {
+          await loadProfilesForAutocomplete();
+        }
+        const snap = await getDocs(collection(db, "leaderboard"));
+        leaderboardData = [];
+        snap.forEach(d => leaderboardData.push({ id: d.id, ...d.data() }));
+
+        // Sort by order field
+        leaderboardData.sort((a, b) => (a.order || 0) - (b.order || 0));
+
+        renderLeaderboard();
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#ff6b6b;">Lỗi tải dữ liệu</td></tr>';
+      }
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('lb-tbody');
+      if (!tbody) return;
+      const canEdit = currentUserRole === 'admin' || currentUserRole === 'staff';
+
+      // Show/hide admin controls
+      const toggleBtn = document.getElementById('btn-toggle-add-player');
+      if (toggleBtn) {
+        if (canEdit) toggleBtn.classList.add('visible');
+        else toggleBtn.classList.remove('visible');
+      }
+
+      if (leaderboardData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="lb-empty"><i class="fa-solid fa-trophy"></i><p>Chưa có người chơi nào trong bảng xếp hạng</p></div></td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      leaderboardData.forEach((p, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'lb-row';
+        tr.dataset.id = p.id;
+        tr.dataset.idx = idx;
+
+        let rankClass = '';
+        if (idx === 0) rankClass = 'gold';
+        else if (idx === 1) rankClass = 'silver';
+        else if (idx === 2) rankClass = 'bronze';
+
+        const stageClass = 'stage-' + p.stage;
+        const rankBadgeClass = 'rank-' + p.rank;
+
+        const profile = allProfiles.find(prof => prof.robloxUsername && prof.robloxUsername.toLowerCase() === (p.playerName || '').toLowerCase());
+        const avatarUrl = profile && profile.avatarURL ? profile.avatarURL : 'sh5.jpg';
+
+        tr.innerHTML = `
+          <td>${canEdit ? '<span class="drag-handle" title="Kéo để di chuyển"><i class="fa-solid fa-grip-vertical"></i></span>' : ''}</td>
+          <td><span class="rank-num ${rankClass}">#${idx + 1}</span></td>
+          <td class="player-name-cell">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="${avatarUrl}" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+              <span>${p.playerName}</span>
+            </div>
+          </td>
+          <td><span class="stage-badge ${stageClass}"><i class="fa-solid fa-layer-group"></i> ${stageName(p.stage)}</span></td>
+          <td><span class="rank-badge ${rankBadgeClass}">${rankName(p.rank)}</span></td>
+          <td>${canEdit ? `<button class="btn-remove-player visible" onclick="removePlayer('${p.id}')" title="Xóa"><i class="fa-solid fa-xmark"></i></button>` : ''}</td>
+        `;
+
+        if (canEdit) {
+          tr.draggable = true;
+          tr.addEventListener('dragstart', handleDragStart);
+          tr.addEventListener('dragend', handleDragEnd);
+          tr.addEventListener('dragover', handleDragOver);
+          tr.addEventListener('drop', handleDrop);
+          tr.addEventListener('dragleave', handleDragLeave);
+        }
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Drag and drop for leaderboard
+    let dragSrcRow = null;
+
+    function handleDragStart(e) {
+      dragSrcRow = this;
+      this.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', this.dataset.idx);
+    }
+
+    function handleDragEnd(e) {
+      this.classList.remove('dragging');
+      document.querySelectorAll('.lb-row').forEach(r => r.classList.remove('drag-over'));
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      this.classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      this.classList.remove('drag-over');
+    }
+
+    async function handleDrop(e) {
+      e.preventDefault();
+      this.classList.remove('drag-over');
+      if (dragSrcRow === this) return;
+
+      const fromIdx = parseInt(dragSrcRow.dataset.idx);
+      const toIdx = parseInt(this.dataset.idx);
+
+      // Reorder array
+      const item = leaderboardData.splice(fromIdx, 1)[0];
+      leaderboardData.splice(toIdx, 0, item);
+
+      // Update order in Firestore
+      globalLoading.classList.add('active');
+      try {
+        const promises = leaderboardData.map((p, i) => {
+          p.order = i;
+          return updateDoc(doc(db, "leaderboard", p.id), { order: i });
+        });
+        await Promise.all(promises);
+        renderLeaderboard();
+      } catch (e) {
+        alert('Lỗi lưu thứ tự: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    }
+
+    // Add player
+    window.toggleAddPlayerForm = function () {
+      const form = document.getElementById('add-player-form');
+      form.classList.toggle('visible');
+    };
+
+    // ===== AUTOCOMPLETE FOR PLAYER NAME =====
+    let acTimeout = null;
+    const playerNameInput = document.getElementById('player-name-input');
+    const acList = document.getElementById('ac-list');
+
+    if (playerNameInput && acList) {
+      playerNameInput.addEventListener('input', function () {
+        clearTimeout(acTimeout);
+        const val = this.value.trim().toLowerCase();
+        if (!val || val.length < 1) {
+          acList.classList.remove('visible');
+          acList.innerHTML = '';
+          return;
+        }
+        acTimeout = setTimeout(() => {
+          const matches = allProfiles.filter(p => {
+            const rbx = (p.robloxUsername || '').toLowerCase();
+            const name = (p.displayName || '').toLowerCase();
+            return rbx.includes(val) || name.includes(val);
+          }).slice(0, 8);
+
+          if (matches.length === 0) {
+            acList.innerHTML = '<div class="autocomplete-no-result">Không tìm thấy người dùng đã xác thực</div>';
+            acList.classList.add('visible');
+            return;
+          }
+
+          acList.innerHTML = matches.map(p => {
+            const avatar = p.avatarURL || 'sh5.jpg';
+            const rbx = p.robloxUsername || 'Chưa có';
+            const verified = p.robloxVerified ? '✓' : '';
+            return `<div class="autocomplete-item" data-rbx="${p.robloxUsername || ''}">
+              <img src="${avatar}" alt="">
+              <span class="ac-name">${rbx} ${verified}</span>
+              <span class="ac-email">${p.displayName || ''}</span>
+            </div>`;
+          }).join('');
+
+          acList.querySelectorAll('.autocomplete-item').forEach(item => {
+            item.addEventListener('click', function () {
+              const rbx = this.dataset.rbx;
+              playerNameInput.value = rbx;
+              acList.classList.remove('visible');
+              acList.innerHTML = '';
+            });
+          });
+
+          acList.classList.add('visible');
+        }, 200);
+      });
+
+      // Hide autocomplete on click outside
+      document.addEventListener('click', function (e) {
+        if (!playerNameInput.contains(e.target) && !acList.contains(e.target)) {
+          acList.classList.remove('visible');
+        }
+      });
+    }
+
+    window.addPlayer = async function () {
+      const name = document.getElementById('player-name-input').value.trim();
+      const stage = parseInt(document.getElementById('player-stage-select').value);
+      const rank = document.getElementById('player-rank-select').value;
+
+      if (!name) return alert('Vui lòng nhập tên người chơi!');
+
+      // Verify that the name exists in profiles
+      const matchedProfile = allProfiles.find(p =>
+        p.robloxUsername && p.robloxUsername.toLowerCase() === name.toLowerCase()
+      );
+      if (!matchedProfile) {
+        return alert('Tên Roblox "' + name + '" không tìm thấy trong danh sách xác thực.\nNgười chơi phải xác thực tài khoản Roblox trước!');
+      }
+
+      // Use the exact roblox username from profile
+      const exactName = matchedProfile.robloxUsername;
+
+      globalLoading.classList.add('active');
+      try {
+        const newOrder = leaderboardData.length;
+        const playerData = {
+          playerName: exactName,
+          stage: stage,
+          rank: rank,
+          order: newOrder,
+          addedBy: currentUser.email,
+          addedAt: new Date().toISOString()
+        };
+        const docRef = await addDoc(collection(db, "leaderboard"), playerData);
+        leaderboardData.push({ id: docRef.id, ...playerData });
+        document.getElementById('player-name-input').value = '';
+        if (acList) { acList.classList.remove('visible'); acList.innerHTML = ''; }
+        renderLeaderboard();
+      } catch (e) {
+        alert('Lỗi thêm người chơi: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    };
+
+    window.removePlayer = async function (playerId) {
+      if (!confirm('Xóa người chơi này khỏi bảng xếp hạng?')) return;
+      globalLoading.classList.add('active');
+      try {
+        await deleteDoc(doc(db, "leaderboard", playerId));
+        leaderboardData = leaderboardData.filter(p => p.id !== playerId);
+        // Re-order
+        const promises = leaderboardData.map((p, i) => {
+          p.order = i;
+          return updateDoc(doc(db, "leaderboard", p.id), { order: i });
+        });
+        await Promise.all(promises);
+        renderLeaderboard();
+      } catch (e) {
+        alert('Lỗi xóa: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    };
+
+    // ===== TAB 3: TOP CLAN =====
+    let clanRanking = [];
+
+    async function loadTopClan() {
+      const container = document.getElementById('top-clan-list');
+      if (!container) return;
+      container.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;">Đang tải...</p>';
+
+      try {
+        // Load clans if not loaded
+        if (allClans.length === 0) {
+          const snap = await getDocs(collection(db, "clans"));
+          allClans = [];
+          snap.forEach(d => allClans.push({ id: d.id, ...d.data() }));
+        }
+
+        // Load ranking order
+        const rankDoc = await getDoc(doc(db, "settings", "clanRanking"));
+        if (rankDoc.exists() && rankDoc.data().ranking) {
+          clanRanking = rankDoc.data().ranking;
+        } else {
+          clanRanking = allClans.map(c => c.id);
+        }
+
+        renderTopClan();
+      } catch (e) {
+        container.innerHTML = '<p style="text-align:center;color:#ff6b6b;">Lỗi tải dữ liệu</p>';
+      }
+    }
+
+    function renderTopClan() {
+      const container = document.getElementById('top-clan-list');
+      if (!container) return;
+      const canEdit = currentUserRole === 'admin' || currentUserRole === 'staff';
+
+      // Build ordered list: clans in ranking order, then any unranked clans
+      const orderedClans = [];
+      clanRanking.forEach(id => {
+        const clan = allClans.find(c => c.id === id);
+        if (clan) orderedClans.push(clan);
+      });
+      // Add any unranked clans at the end
+      allClans.forEach(clan => {
+        if (!orderedClans.find(c => c.id === clan.id)) {
+          orderedClans.push(clan);
+        }
+      });
+
+      if (orderedClans.length === 0) {
+        container.innerHTML = '<div class="lb-empty"><i class="fa-solid fa-shield-halved"></i><p>Chưa có clan nào</p></div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      orderedClans.forEach((clan, idx) => {
+        const row = document.createElement('div');
+        row.className = 'top-clan-row';
+        row.dataset.id = clan.id;
+        row.dataset.idx = idx;
+
+        const tColor = clan.themeColor || '#ffffff';
+        let rankClass = '';
+        if (idx === 0) rankClass = 'gold';
+        else if (idx === 1) rankClass = 'silver';
+        else if (idx === 2) rankClass = 'bronze';
+
+        let avatarHTML = `<i class="fa-solid fa-shield-halved" style="color:${tColor};font-size:18px;"></i>`;
+        if (clan.avatarURL) {
+          avatarHTML = `<img src="${clan.avatarURL}" alt="">`;
+        }
+
+        row.innerHTML = `
+          ${canEdit ? '<span class="drag-handle" title="Kéo để di chuyển"><i class="fa-solid fa-grip-vertical"></i></span>' : ''}
+          <span class="top-clan-rank rank-num ${rankClass}">#${idx + 1}</span>
+          <div class="top-clan-avatar">${avatarHTML}</div>
+          <span class="top-clan-name" style="color:${tColor};">${clan.name || 'Clan'}</span>
+          <span class="top-clan-owner">Owner: ${clan.ownerRoblox || '?'}</span>
+        `;
+
+        if (canEdit) {
+          row.draggable = true;
+          row.addEventListener('dragstart', handleClanDragStart);
+          row.addEventListener('dragend', handleClanDragEnd);
+          row.addEventListener('dragover', handleClanDragOver);
+          row.addEventListener('drop', handleClanDrop);
+          row.addEventListener('dragleave', handleClanDragLeave);
+        }
+
+        container.appendChild(row);
+      });
+    }
+
+    // Drag and drop for top clan
+    let dragSrcClan = null;
+
+    function handleClanDragStart(e) {
+      dragSrcClan = this;
+      this.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', this.dataset.idx);
+    }
+
+    function handleClanDragEnd(e) {
+      this.classList.remove('dragging');
+      document.querySelectorAll('.top-clan-row').forEach(r => r.classList.remove('drag-over'));
+    }
+
+    function handleClanDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      this.classList.add('drag-over');
+    }
+
+    function handleClanDragLeave(e) {
+      this.classList.remove('drag-over');
+    }
+
+    async function handleClanDrop(e) {
+      e.preventDefault();
+      this.classList.remove('drag-over');
+      if (dragSrcClan === this) return;
+
+      const fromIdx = parseInt(dragSrcClan.dataset.idx);
+      const toIdx = parseInt(this.dataset.idx);
+
+      // Build current ordered list
+      const orderedClans = [];
+      clanRanking.forEach(id => {
+        const clan = allClans.find(c => c.id === id);
+        if (clan) orderedClans.push(clan);
+      });
+      allClans.forEach(clan => {
+        if (!orderedClans.find(c => c.id === clan.id)) {
+          orderedClans.push(clan);
+        }
+      });
+
+      // Reorder
+      const item = orderedClans.splice(fromIdx, 1)[0];
+      orderedClans.splice(toIdx, 0, item);
+
+      clanRanking = orderedClans.map(c => c.id);
+
+      // Save to Firestore
+      globalLoading.classList.add('active');
+      try {
+        await setDoc(doc(db, "settings", "clanRanking"), { ranking: clanRanking });
+        renderTopClan();
+      } catch (e) {
+        alert('Lỗi lưu thứ tự: ' + e.message);
+      }
+      globalLoading.classList.remove('active');
+    }
+
+    // ===== TAB 4: STAGE =====
+    async function loadStage() {
+      const container1 = document.getElementById('stage-1-list');
+      const container2 = document.getElementById('stage-2-list');
+      const container3 = document.getElementById('stage-3-list');
+      if (!container1 || !container2 || !container3) return;
+
+      container1.innerHTML = container2.innerHTML = container3.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.3);font-size:12px;">Đang tải...</p>';
+
+      try {
+        if (allProfiles.length === 0) {
+          await loadProfilesForAutocomplete();
+        }
+        if (leaderboardData.length === 0) {
+          const snap = await getDocs(collection(db, "leaderboard"));
+          leaderboardData = [];
+          snap.forEach(d => leaderboardData.push({ id: d.id, ...d.data() }));
+        }
+        renderStage();
+      } catch (e) {
+        container1.innerHTML = '<p style="text-align:center;color:#ff6b6b;font-size:12px;">Lỗi tải dữ liệu</p>';
+      }
+    }
+
+    function renderStage() {
+      const c1 = document.getElementById('stage-1-list');
+      const c2 = document.getElementById('stage-2-list');
+      const c3 = document.getElementById('stage-3-list');
+      if (!c1 || !c2 || !c3) return;
+
+      c1.innerHTML = ''; c2.innerHTML = ''; c3.innerHTML = '';
+
+      // Group by stage
+      let s1 = leaderboardData.filter(p => parseInt(p.stage) === 1);
+      let s2 = leaderboardData.filter(p => parseInt(p.stage) === 2);
+      let s3 = leaderboardData.filter(p => parseInt(p.stage) === 3);
+
+      // Rank mapping for sorting
+      const rankVal = { 'high': 1, 'mid': 2, 'low': 3 };
+
+      const sortFn = (a, b) => {
+        const rA = rankVal[a.rank] || 99;
+        const rB = rankVal[b.rank] || 99;
+        return rA - rB;
+      };
+
+      s1.sort(sortFn);
+      s2.sort(sortFn);
+      s3.sort(sortFn);
+
+      const buildHtml = (arr, container) => {
+        if (arr.length === 0) {
+          container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.2);font-family:\\\'Cascadia Mono\\\', monospace;font-size:12px;padding:20px;">Trống</div>';
+          return;
+        }
+        arr.forEach(p => {
+          const rankClass = 'rank-' + p.rank;
+          const rankName = p.rank.charAt(0).toUpperCase() + p.rank.slice(1);
+          const profile = allProfiles.find(prof => prof.robloxUsername && prof.robloxUsername.toLowerCase() === (p.playerName || '').toLowerCase());
+          const avatarUrl = profile && profile.avatarURL ? profile.avatarURL : 'sh5.jpg';
+          container.innerHTML += `
+            <div class="stage-player-card">
+              <div class="stage-player-name" style="display:flex;align-items:center;gap:10px;">
+                <img src="${avatarUrl}" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+                <span>${p.playerName}</span>
+              </div>
+              <div class="rank-badge ${rankClass}">${rankName}</div>
+            </div>
+          `;
+        });
+      };
+
+      buildHtml(s1, c1);
+      buildHtml(s2, c2);
+      buildHtml(s3, c3);
+    }
+
+    // ===== GUIDEBOOK SYSTEM =====
+    let guidebookData = { guide: '', updates: '' };
+    let currentGuideTab = 'guide';
+
+    window.switchGuideTab = function (tab) {
+      currentGuideTab = tab;
+      document.getElementById('guide-tab-1').classList.toggle('active', tab === 'guide');
+      document.getElementById('guide-tab-2').classList.toggle('active', tab === 'updates');
+      renderGuidebookContent();
+    };
+
+    function renderGuidebookContent() {
+      const container = document.getElementById('guidebook-content');
+      const content = currentGuideTab === 'guide' ? guidebookData.guide : guidebookData.updates;
+      if (!content || content.trim() === '') {
+        const icon = currentGuideTab === 'guide' ? 'fa-book-open' : 'fa-newspaper';
+        const text = currentGuideTab === 'guide' ? 'Chưa có nội dung hướng dẫn' : 'Chưa có update nào';
+        container.innerHTML = `<div class="guidebook-empty"><i class="fa-solid ${icon}"></i><p>${text}</p></div>`;
+      } else {
+        container.innerHTML = content;
+      }
+    }
+
+    async function loadGuidebook() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "guidebook"));
+        if (snap.exists()) {
+          guidebookData = snap.data();
+        }
+        renderGuidebookContent();
+      } catch (e) {
+        console.warn('Lỗi tải guidebook:', e);
+      }
+    }
+
+    // Open/Close guidebook
+    document.getElementById('btn-guidebook').addEventListener('click', () => {
+      document.getElementById('guidebook-overlay').classList.add('active');
+      loadGuidebook();
+    });
+    document.getElementById('btn-guidebook-close').addEventListener('click', () => {
+      document.getElementById('guidebook-overlay').classList.remove('active');
+    });
+    document.getElementById('guidebook-overlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('guidebook-overlay')) {
+        document.getElementById('guidebook-overlay').classList.remove('active');
+      }
+    });
+
+    // Admin edit guidebook
+    document.getElementById('btn-edit-guide').addEventListener('click', () => {
+      const textarea = document.getElementById('guide-edit-textarea');
+      textarea.value = currentGuideTab === 'guide' ? (guidebookData.guide || '') : (guidebookData.updates || '');
+      document.getElementById('guide-edit-overlay').classList.add('active');
+    });
+    document.getElementById('btn-guide-cancel').addEventListener('click', () => {
+      document.getElementById('guide-edit-overlay').classList.remove('active');
+    });
+    document.getElementById('btn-guide-save').addEventListener('click', async () => {
+      const content = document.getElementById('guide-edit-textarea').value;
+      const btn = document.getElementById('btn-guide-save');
+      btn.textContent = 'ĐANG LƯU...';
+      btn.disabled = true;
+      try {
+        if (currentGuideTab === 'guide') {
+          guidebookData.guide = content;
+        } else {
+          guidebookData.updates = content;
+        }
+        await setDoc(doc(db, "settings", "guidebook"), guidebookData, { merge: true });
+        document.getElementById('guide-edit-overlay').classList.remove('active');
+        renderGuidebookContent();
+      } catch (e) {
+        alert('Lỗi lưu: ' + e.message);
+      }
+      btn.textContent = 'Lưu';
+      btn.disabled = false;
+    });
+
+    // Show admin bar in guidebook when user is admin/staff
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const role = await getUserRole(user.email);
+        if (role === 'admin' || role === 'staff') {
+          document.getElementById('guidebook-admin-bar').classList.add('visible');
+        }
+      }
+    });
+
+    // Also load profiles for autocomplete when page loads
+    async function loadProfilesForAutocomplete() {
+      if (allProfiles.length === 0) {
+        try {
+          const profilesSnap = await getDocs(collection(db, "profiles"));
+          allProfiles = [];
+          profilesSnap.forEach((doc) => allProfiles.push({ id: doc.id, ...doc.data() }));
+        } catch (e) { console.warn('Error loading profiles for autocomplete:', e); }
+      }
+    }
+
+    // Init guidebook on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfilesForAutocomplete();
+    });
+
+  </script>
+  <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+
+  <!-- NAV BAR -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <div class="nav-logo" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-house"></i>
+      </div>
+      <div class="nav-links">
+        <a href="congdong.html">Cộng đồng</a>
+        <a href="shop.html">Shop</a>
+        <a href="xacthuc.html">Xác thực</a>
+        <a href="clan.html" class="active">Clan</a>
+        <a href="event.html" id="link-event">Sự kiện</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-bell" id="nav-bell" title="Thông báo">
+        <i class="fa-solid fa-bell"></i>
+        <span class="bell-badge" id="bell-badge"></span>
+      </div>
+      <a href="taikhoan.html" class="nav-account-text" id="link-taikhoan">Tài khoản</a>
+      <a href="taikhoan.html">
+        <div class="nav-avatar" id="nav-avatar"><i class="fa-solid fa-user"></i></div>
+      </a>
+
+      <div class="nav-theme-toggle" id="theme-toggle" title="Light/Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- RESTRICTED MESSAGE -->
+  <div id="restricted-msg" class="restricted-msg" style="margin-top: 100px;">
+    <h2>Yêu cầu đăng nhập</h2>
+    <p>Thuộc tính này chỉ dành cho người dùng đã đăng nhập hệ thống.</p>
+    <a href="taikhoan.html"
+      style="display:inline-block; margin-top:15px; padding: 10px 20px; border:1px solid #fff; border-radius:8px;">Đến
+      trang Đăng Nhập</a>
+  </div>
+
+  <!-- MAIN AREA -->
+  <main class="main-content" id="main-content" style="display:none;">
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-clan')"><i class="fa-solid fa-shield-halved"></i>
+        Clan</button>
+      <button class="tab-btn" onclick="switchTab('tab-top')"><i class="fa-solid fa-trophy"></i> Top</button>
+      <button class="tab-btn" onclick="switchTab('tab-top-clan')"><i class="fa-solid fa-ranking-star"></i> Top
+        Clan</button>
+      <button class="tab-btn" onclick="switchTab('tab-stage')"><i class="fa-solid fa-layer-group"></i> Stage</button>
+    </div>
+
+    <!-- TAB 1: CLAN -->
+    <div id="tab-clan" class="tab-content active">
+      <div class="clan-container">
+        <div class="clan-header">
+          <div class="clan-header-title"><i class="fa-solid fa-shield-halved"></i> Quản Lý Clan</div>
+          <button class="btn-create-clan" id="btn-create-clan" style="display:none;" onclick="openCreateClan()">
+            <i class="fa-solid fa-plus"></i> Tạo Clan
+          </button>
+        </div>
+        <div id="clan-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TOP NGƯỜI CHƠI -->
+    <div id="tab-top" class="tab-content">
+      <div class="leaderboard-container">
+        <div class="leaderboard-header">
+          <div class="leaderboard-title"><i class="fa-solid fa-trophy"></i> Bảng Xếp Hạng Người Chơi</div>
+          <button class="btn-toggle-add" id="btn-toggle-add-player" onclick="toggleAddPlayerForm()">
+            <i class="fa-solid fa-plus"></i> Thêm
+          </button>
+        </div>
+
+        <!-- Add player form (admin/staff only) -->
+        <div class="add-player-form" id="add-player-form">
+          <div class="autocomplete-wrapper">
+            <div class="add-player-field">
+              <label>Tên người chơi</label>
+              <input type="text" id="player-name-input" placeholder="Nhập tên Roblox đã xác thực..." autocomplete="off">
+            </div>
+            <div class="autocomplete-list" id="ac-list"></div>
+          </div>
+          <div class="add-player-field" style="flex:1;">
+            <label>Stage</label>
+            <select id="player-stage-select">
+              <option value="1">Stage 1 (Cao nhất)</option>
+              <option value="2">Stage 2</option>
+              <option value="3" selected>Stage 3 (Thấp nhất)</option>
+            </select>
+          </div>
+          <div class="add-player-field" style="flex:1;">
+            <label>Rank</label>
+            <select id="player-rank-select">
+              <option value="high">High (Cao nhất)</option>
+              <option value="mid">Mid</option>
+              <option value="low" selected>Low (Thấp nhất)</option>
+            </select>
+          </div>
+          <button class="btn-add-player" onclick="addPlayer()"><i class="fa-solid fa-plus"></i> Thêm</button>
+        </div>
+
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th style="width:30px;"></th>
+              <th style="width:50px;">Hạng</th>
+              <th>Tên</th>
+              <th>Stage</th>
+              <th>Rank</th>
+              <th style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody">
+            <tr>
+              <td colspan="6" style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);">Đang tải...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: TOP CLAN -->
+    <div id="tab-top-clan" class="tab-content">
+      <div class="leaderboard-container">
+        <div class="leaderboard-header">
+          <div class="leaderboard-title"><i class="fa-solid fa-ranking-star" style="color:#22c55e;"></i> Bảng Xếp Hạng
+            Clan</div>
+        </div>
+        <div id="top-clan-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: STAGE -->
+    <div id="tab-stage" class="tab-content">
+      <div class="stage-container">
+        <div class="stage-col">
+          <div class="stage-col-title stage-1-title"><i class="fa-solid fa-crown"></i> Stage 1</div>
+          <div id="stage-1-list"></div>
+        </div>
+        <div class="stage-col">
+          <div class="stage-col-title stage-2-title"><i class="fa-solid fa-star"></i> Stage 2</div>
+          <div id="stage-2-list"></div>
+        </div>
+        <div class="stage-col">
+          <div class="stage-col-title stage-3-title"><i class="fa-solid fa-medal"></i> Stage 3</div>
+          <div id="stage-3-list"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="bottom-bar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="music-disc"><i class="fa-solid fa-music" style="font-size:12px; color:rgba(255,255,255,0.3)"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GUIDEBOOK MODAL ===== -->
+  <div class="guidebook-overlay" id="guidebook-overlay">
+    <div class="guidebook-box">
+      <div class="guidebook-header">
+        <div class="guidebook-title"><i class="fa-solid fa-book"></i> Cẩm Nang</div>
+        <button class="guidebook-close" id="btn-guidebook-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="guidebook-tabs">
+        <button class="guidebook-tab active" id="guide-tab-1" onclick="switchGuideTab('guide')"><i
+            class="fa-solid fa-circle-question"></i>&nbsp; Hướng Dẫn Sử Dụng</button>
+        <button class="guidebook-tab" id="guide-tab-2" onclick="switchGuideTab('updates')"><i
+            class="fa-solid fa-bell"></i>&nbsp; Update Mới</button>
+      </div>
+      <div class="guidebook-body">
+        <div class="guidebook-content" id="guidebook-content">
+          <div class="guidebook-empty"><i class="fa-solid fa-spinner fa-spin"></i>
+            <p>Đang tải...</p>
+          </div>
+        </div>
+      </div>
+      <div class="guidebook-admin-bar" id="guidebook-admin-bar">
+        <button class="btn-edit-guide" id="btn-edit-guide"><i class="fa-solid fa-pen"></i> Chỉnh Sửa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GUIDE EDIT MODAL ===== -->
+  <div class="guide-edit-overlay" id="guide-edit-overlay">
+    <div class="guide-edit-box">
+      <h3><i class="fa-solid fa-pen"></i> Chỉnh sửa nội dung</h3>
+      <p style="font-family:'Cascadia Mono',monospace;font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:12px;">Hỗ
+        trợ HTML: &lt;h3&gt;, &lt;p&gt;, &lt;img src="..."&gt;, &lt;ul&gt;&lt;li&gt;, &lt;a href="..."&gt;</p>
+      <textarea class="guide-textarea" id="guide-edit-textarea"></textarea>
+      <div class="guide-hint">Dùng HTML để định dạng. Ví dụ:<br>&lt;h3&gt;Tiêu đề&lt;/h3&gt;<br>&lt;p&gt;Nội
+        dung&lt;/p&gt;<br>&lt;img src="https://..."&gt; để chèn ảnh</div>
+      <div class="guide-edit-actions">
+        <button class="btn-guide-cancel" id="btn-guide-cancel">Hủy</button>
+        <button class="btn-guide-save" id="btn-guide-save">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clan Create Modal -->
+  <div class="clan-modal-overlay" id="clan-modal">
+    <div class="clan-modal-box">
+      <button class="clan-modal-close" onclick="closeCreateClan()"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="text-transform:uppercase;margin-bottom:16px;font-family:'Oswald';letter-spacing:1px;"><i
+          class="fa-solid fa-shield-halved" style="color:#22c55e;"></i>&nbsp; Tạo Clan Mới</h3>
+      <div style="margin-bottom:16px;">
+        <label class="form-label">Tên Clan</label>
+        <input type="text" id="clan-name-input" class="form-control" placeholder="Nhập tên clan...">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label class="form-label">Màu Chủ Đạo</label>
+        <select id="clan-color-input" class="form-control" style="background:#111; color:#fff;">
+          <option value="#ffffff">Trắng (Mặc định)</option>
+          <option value="#22c55e">Xanh Lá (Green)</option>
+          <option value="#339af0">Xanh Biển (Blue)</option>
+          <option value="#ff6b6b">Đỏ (Red)</option>
+          <option value="#fcc419">Vàng (Yellow)</option>
+          <option value="#a78bfa">Tím (Purple)</option>
+          <option value="#fd7e14">Cam (Orange)</option>
+          <option value="#8b4513">Nâu (Brown)</option>
+          <option value="#adb5bd">Xám (Gray)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label class="form-label">Link Avatar Clan (Catbox.moe)</label>
+        <input type="url" id="clan-avatar-input" class="form-control" placeholder="https://files.catbox.moe/...">
+      </div>
+      <button class="btn-submit" onclick="handleCreateClan()" style="background:#22c55e;color:#000;">Tạo Clan</button>
+    </div>
+  </div>
+
+  <!-- Global loading -->
+  <div id="global-loading">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Đang tải...</div>
+  </div>
+
+  <script type="module" src="notif-popup.js"></script>
+  <script src="theme.js"></script>
+</body>
+
+</html>

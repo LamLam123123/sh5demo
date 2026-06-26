@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GUNSFAKE - Xác thực tài khoản và Trang Cá Nhân">
+  <title>Verify</title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Oswald', sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #666;
+    }
+
+    /* ===== NAVS (Based on other pages) ===== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1000;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #333, #555);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-account-text {
+      font-family: 'Playwrite VN', cursive;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.2s;
+    }
+
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #444, #666);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .nav-close {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 18px;
+      margin-left: 8px;
+    }
+
+    .nav-close:hover {
+      color: #fff;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1000;
+    }
+
+    .music-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: conic-gradient(#333, #555, #333);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin-disc 4s linear infinite;
+      position: relative;
+    }
+
+    .music-disc::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #000;
+      position: absolute;
+    }
+
+    @keyframes spin-disc {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===== MAIN ===== */
+    .main-content {
+      padding-top: 80px;
+      padding-bottom: 70px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: 'Oswald';
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-content {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== TAB 1: FORM XÁC MINH ===== */
+    .verify-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media(max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .top-nav {
+        padding: 0 14px;
+      }
+
+      .nav-links {
+        overflow-x: auto;
+        white-space: nowrap;
+        max-width: 140px;
+        padding-bottom: 2px;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .nav-right {
+        flex-shrink: 0;
+      }
+
+      .bottom-left {
+        display: none !important;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    ::-webkit-file-upload-button {
+      background: #333;
+      color: #fff;
+      border: 1px solid #555;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Oswald';
+    }
+
+    .roblox-box {
+      background: rgba(81, 207, 102, 0.05);
+      border: 1px dashed rgba(81, 207, 102, 0.3);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .roblox-code-display {
+      font-family: 'Cascadia Mono';
+      font-size: 24px;
+      color: #51cf66;
+      font-weight: bold;
+      text-align: center;
+      margin: 10px 0;
+      letter-spacing: 2px;
+    }
+
+    .btn-verify-rbx {
+      background: rgba(81, 207, 102, 0.15);
+      border: 1px solid #51cf66;
+      color: #51cf66;
+      padding: 10px;
+      width: 100%;
+      font-family: 'Oswald';
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    .btn-verify-rbx:hover {
+      background: #51cf66;
+      color: #000;
+    }
+
+    .status-msg {
+      text-align: center;
+      font-family: 'Cascadia Mono';
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #fff;
+      color: #000;
+      padding: 15px;
+      font-family: 'Oswald';
+      font-size: 18px;
+      text-transform: uppercase;
+      font-weight: bold;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #ccc;
+    }
+
+    .avatar-preview {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: none;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== TAB 2: PROFILE GRID ===== */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+    }
+
+    @media(max-width: 800px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: stretch;
+      gap: 15px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-card.playing {
+      border-color: #51cf66;
+      box-shadow: 0 0 15px rgba(81, 207, 102, 0.3);
+    }
+
+    .pc-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pc-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .pc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .pc-name {
+      font-size: 22px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.1;
+    }
+
+    .pc-tag {
+      font-size: 12px;
+      font-family: 'Cascadia Mono';
+      padding: 3px 8px;
+      border-radius: 12px;
+      border: 1px solid;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .pc-tag.tag-none {
+      color: rgba(255, 255, 255, 0.4);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .pc-tag:not(.tag-none) {
+      color: #51cf66;
+      border-color: #51cf66;
+      background: rgba(81, 207, 102, 0.1);
+    }
+
+    .pc-note {
+      font-family: 'Cascadia Mono';
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .pc-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .btn-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .btn-circle:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-music {
+      color: #51cf66;
+      border-color: rgba(81, 207, 102, 0.4);
+    }
+
+    .btn-music:hover {
+      background: rgba(81, 207, 102, 0.2);
+      border-color: #51cf66;
+    }
+
+    .btn-music.active {
+      background: #51cf66;
+      color: #000;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(81, 207, 102, 0.7);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(81, 207, 102, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(81, 207, 102, 0);
+      }
+    }
+
+    .btn-edit {
+      color: #a78bfa;
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    .btn-edit:hover {
+      background: rgba(167, 139, 250, 0.2);
+    }
+
+    /* Restricted message */
+    .restricted-msg {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: 'Cascadia Mono';
+      margin-top: 40px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    /* Modals Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #111;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 20px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag-item {
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Cascadia Mono';
+      font-size: 14px;
+      text-align: center;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .tag-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .admin-tag-add {
+      margin-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      display: none;
+    }
+
+    #global-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0a0a0c;
+      z-index: 99999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: "Oswald", sans-serif;
+    }
+
+    #global-loading.active {
+      display: flex;
+    }
+
+    /* Personal Audio element (hidden) */
+    #personal-audio {
+      display: none;
+    }
+  </style>
+  <script src="global-loading.js"></script>
+
+  <!-- FIREBASE SCRIPTS -->
+  <script type="module">
+    import { app, auth, db, getUserRole, loadRoles } from "./auth.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { doc, getDoc, setDoc, collection, getDocs, updateDoc, onSnapshot, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "tunglam792k7@gmail.com";
+    let currentUserRole = null;
+    let currentUser = null;
+    let currentUserProfile = null;
+    let hasFilledProfile = false;
+    let isVerifyingRoblox = false;
+    let playingAudioId = null; // Track which profile's music is playing
+    const personalAudio = new Audio();
+    // Do NOT set crossOrigin for simple playback - it causes CORS errors with Catbox
+    const bc = new BroadcastChannel('sh5_music_channel');
+
+    // Store music URLs by profile ID for safe onclick handling
+    const musicUrlMap = {};
+
+    let communityTags = ["ARS", "SH5", "CE"]; // Default tags
+    let allProfiles = [];
+
+    // DOM Elements
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const mainContent = document.getElementById('main-content');
+    const restrictedMsg = document.getElementById('restricted-msg');
+    const globalLoading = document.getElementById('global-loading');
+
+    // Form Elements
+    const form = document.getElementById('verify-form');
+    const rbxDisplay = document.getElementById('rbx-code-display');
+    const rbxStatus = document.getElementById('rbx-status');
+    const inputAvatar = document.getElementById('v-avatar');
+    const previewAvatar = document.getElementById('avatar-preview');
+    let avatarBase64 = "";
+
+    // Toggle Tabs
+    window.switchTab = function (tabId) {
+      if (tabId === 'tab-profiles' && !hasFilledProfile && (!currentUser || currentUserRole !== 'admin')) {
+        alert("Bạn phải điền và lưu Hồ sơ cá nhân trước khi có thể xem Profile người khác.");
+        return;
+      }
+      tabBtns.forEach(btn => btn.classList.remove('active'));
+      tabContents.forEach(content => content.classList.remove('active'));
+      document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+      if (tabId === 'tab-profiles') loadProfiles();
+    };
+
+    // Compress Image
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_SIZE = 250;
+            let w = img.width, h = img.height;
+            if (w > h) { h = Math.round(h * MAX_SIZE / w); w = MAX_SIZE; }
+            else { w = Math.round(w * MAX_SIZE / h); h = MAX_SIZE; }
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/webp', 0.8));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    inputAvatar.addEventListener('change', async (e) => {
+      if (e.target.files[0]) {
+        avatarBase64 = await compressImage(e.target.files[0]);
+        previewAvatar.src = avatarBase64;
+        previewAvatar.style.display = 'block';
+      }
+    });
+
+    // Handle Auth State
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        restrictedMsg.style.display = 'none';
+        mainContent.style.display = 'block';
+
+        // Check role from Firestore
+        currentUserRole = await getUserRole(user.email);
+
+        // Admin/Staff UI
+        if (currentUserRole === 'admin') {
+          document.getElementById('admin-tag-add').style.display = 'block';
+        }
+
+
+        // Fetch user's existing profile if any
+        globalLoading.classList.add('active');
+        try {
+          const docRef = doc(db, "profiles", user.uid);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            hasFilledProfile = true;
+            currentUserProfile = snap.data();
+            populateForm(currentUserProfile, user.uid);
+          } else {
+            // Generate initial code
+            document.getElementById('verify-form').dataset.uid = user.uid;
+            generateRbxCode();
+          }
+          // Load tags dynamically
+          loadTags();
+        } catch (e) { console.error("Error fetching profile", e); }
+        globalLoading.classList.remove('active');
+
+      } else {
+        currentUser = null;
+        restrictedMsg.style.display = 'block';
+        mainContent.style.display = 'none';
+      }
+    });
+
+    async function loadTags() {
+      const snap = await getDoc(doc(db, "settings", "communityTags"));
+      if (snap.exists() && snap.data().tags) {
+        communityTags = snap.data().tags;
+      }
+    }
+
+    async function generateRbxCode() {
+      // Very simple local generator for UI responsiveness (can be improved with transactions)
+      const code = "SH5-" + Math.floor(1000 + Math.random() * 9000);
+      rbxDisplay.textContent = code;
+    }
+
+    window.populateForm = function (data, targetUid) {
+      document.getElementById('verify-form').dataset.uid = targetUid;
+      document.getElementById('v-name').value = data.displayName || "";
+      document.getElementById('v-dob').value = data.birthYear || "";
+      document.getElementById('v-city').value = data.city || "";
+      document.getElementById('v-phone').value = data.phone || "";
+      document.getElementById('v-email').value = data.email || "";
+      document.getElementById('v-music').value = data.musicURL || "";
+      document.getElementById('v-note').value = data.note || "";
+      document.getElementById('v-rbx').value = data.robloxUsername || "";
+      if (data.verifyCode) {
+        rbxDisplay.textContent = data.verifyCode;
+      } else {
+        generateRbxCode();
+      }
+      if (data.robloxVerified) {
+        rbxStatus.textContent = "✓ Đã xác minh Roblox";
+        rbxStatus.style.color = "#51cf66";
+        document.getElementById('v-rbx').dataset.verified = "true";
+      } else {
+        rbxStatus.textContent = "Chưa xác minh";
+        rbxStatus.style.color = "";
+        document.getElementById('v-rbx').dataset.verified = "false";
+      }
+      if (data.avatarURL) {
+        avatarBase64 = data.avatarURL;
+        previewAvatar.src = avatarBase64;
+        previewAvatar.style.display = 'block';
+      } else {
+        avatarBase64 = "";
+        previewAvatar.style.display = 'none';
+      }
+    };
+
+    window.editProfile = function (uid) {
+      const p = allProfiles.find(x => x.id === uid);
+      if (!p) return;
+      populateForm(p, uid);
+      switchTab('tab-form');
+    };
+
+    window.deleteProfile = async function (uid) {
+      if (!confirm("Bạn có chắc chắn muốn xóa tài khoản này khỏi Cộng đồng Profile không? Người đó sẽ phải xác minh lại từ đầu.")) return;
+      globalLoading.classList.add('active');
+      try {
+        await deleteDoc(doc(db, "profiles", uid));
+        if (currentUser && currentUser.uid === uid) {
+          hasFilledProfile = false;
+        }
+        alert("Đã xóa thành công!");
+        loadProfiles();
+      } catch (e) {
+        alert("Lỗi khi xóa: " + e.message);
+      }
+      globalLoading.classList.remove('active');
+    };
+
+    // Helper: fetch with CORS proxy - multiple fallback proxies
+    async function fetchWithProxy(url, options = {}) {
+      const isPost = options.method && options.method.toUpperCase() === 'POST';
+
+      // Build proxy configurations - each has a different format
+      const proxyConfigs = [];
+
+      if (isPost) {
+        proxyConfigs.push(
+          { url: `https://corsproxy.io/?${encodeURIComponent(url)}`, passHeaders: true },
+          { url: `https://api.cors.lol/?url=${encodeURIComponent(url)}`, passHeaders: true },
+          { url: `https://proxy.cors.sh/${url}`, passHeaders: true, extraHeaders: { 'x-cors-api-key': 'temp_' } },
+          { url: `https://thingproxy.freeboard.io/fetch/${url}`, passHeaders: true }
+        );
+      } else {
+        proxyConfigs.push(
+          { url: `https://corsproxy.io/?${encodeURIComponent(url)}`, passHeaders: true },
+          { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, passHeaders: false },
+          { url: `https://api.cors.lol/?url=${encodeURIComponent(url)}`, passHeaders: true },
+          { url: `https://thingproxy.freeboard.io/fetch/${url}`, passHeaders: true }
+        );
+      }
+
+      let lastError = null;
+
+      for (let i = 0; i < proxyConfigs.length; i++) {
+        const proxy = proxyConfigs[i];
+        try {
+          rbxStatus.textContent = `⏳ Đang thử kết nối (${i + 1}/${proxyConfigs.length})...`;
+          rbxStatus.style.color = "#fcc419";
+
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+
+          const fetchOpts = {
+            signal: controller.signal,
+            method: options.method || 'GET',
+          };
+
+          // Only set headers if the proxy supports passing them through
+          if (proxy.passHeaders) {
+            fetchOpts.headers = {
+              'Content-Type': 'application/json',
+              ...(proxy.extraHeaders || {}),
+              ...(options.headers || {})
+            };
+          }
+
+          if (options.body) fetchOpts.body = options.body;
+
+          const res = await fetch(proxy.url, fetchOpts);
+          clearTimeout(timeoutId);
+
+          if (res.status === 429) {
+            rbxStatus.textContent = "⏳ Server bận, đang thử proxy khác...";
+            await new Promise(r => setTimeout(r, 1500));
+            continue;
+          }
+          if (!res.ok) {
+            lastError = new Error(`Proxy ${i + 1} lỗi: ${res.status} ${res.statusText}`);
+            console.warn(`Proxy ${i + 1} failed:`, proxy.url, res.status);
+            continue;
+          }
+
+          const text = await res.text();
+          try {
+            return JSON.parse(text);
+          } catch (parseErr) {
+            // Some proxies wrap JSON in their own response
+            // Try to extract JSON from response
+            const jsonMatch = text.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+              try { return JSON.parse(jsonMatch[0]); } catch (e2) { }
+            }
+            lastError = new Error("Dữ liệu trả về không hợp lệ từ proxy " + (i + 1));
+            console.warn(`Proxy ${i + 1} parse error:`, text.substring(0, 200));
+            continue;
+          }
+        } catch (e) {
+          if (e.name === 'AbortError') {
+            lastError = new Error(`Proxy ${i + 1} hết thời gian chờ`);
+          } else {
+            lastError = e;
+          }
+          console.warn(`Proxy ${i + 1} exception:`, e.message);
+          continue;
+        }
+      }
+
+      throw lastError || new Error("Tất cả proxy đều thất bại. Vui lòng thử lại sau.");
+    }
+
+    window.verifyRoblox = async function () {
+      const username = document.getElementById('v-rbx').value.trim();
+      const code = rbxDisplay.textContent;
+      if (!username) return alert("Vui lòng nhập Username Roblox");
+      if (code === "SH5-XXXX") return alert("Mã xác minh chưa được tạo. Vui lòng tải lại trang.");
+
+      rbxStatus.textContent = "⏳ Đang tìm user Roblox...";
+      rbxStatus.style.color = "#fcc419";
+
+      try {
+        // Step 1: Get user ID from username via POST
+        const searchData = await fetchWithProxy("https://users.roblox.com/v1/usernames/users", {
+          method: "POST",
+          body: JSON.stringify({
+            usernames: [username],
+            excludeBannedUsers: true
+          })
+        });
+
+        if (!searchData.data || searchData.data.length === 0) {
+          throw new Error("Không tìm thấy user \"" + username + "\" trên Roblox. Kiểm tra lại tên!");
+        }
+        const userId = searchData.data[0].id;
+
+        rbxStatus.textContent = "⏳ Đang đọc Bio của " + username + "...";
+
+        // Step 2: Get user bio via GET
+        const userData = await fetchWithProxy(`https://users.roblox.com/v1/users/${userId}`);
+
+        const bio = userData.description || "";
+        if (bio.includes(code)) {
+          rbxStatus.textContent = "✓ Xác minh thành công!";
+          rbxStatus.style.color = "#51cf66";
+          document.getElementById('v-rbx').dataset.verified = "true";
+        } else {
+          throw new Error("Không tìm thấy mã \"" + code + "\" trong Bio. Hãy chắc chắn đã dán mã vào phần Tiểu sử Roblox và lưu lại!");
+        }
+      } catch (e) {
+        rbxStatus.textContent = "✕ " + e.message;
+        rbxStatus.style.color = "#ff6b6b";
+        document.getElementById('v-rbx').dataset.verified = "false";
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      globalLoading.classList.add('active');
+
+      const targetUid = form.dataset.uid || currentUser.uid;
+
+      const payload = {
+        displayName: document.getElementById('v-name').value,
+        birthYear: document.getElementById('v-dob').value,
+        city: document.getElementById('v-city').value,
+        phone: document.getElementById('v-phone').value,
+        email: document.getElementById('v-email').value,
+        avatarURL: avatarBase64,
+        musicURL: document.getElementById('v-music').value,
+        note: document.getElementById('v-note').value,
+        robloxUsername: document.getElementById('v-rbx').value,
+        verifyCode: rbxDisplay.textContent,
+        robloxVerified: document.getElementById('v-rbx').dataset.verified === "true",
+        ownerUID: targetUid,
+        updatedAt: new Date().toISOString()
+      };
+
+      try {
+        const docRef = doc(db, "profiles", targetUid);
+        const snap = await getDoc(docRef);
+        if (!snap.exists()) {
+          payload.createdAt = new Date().toISOString();
+          payload.communityTag = ""; // Default empty
+        }
+        await setDoc(docRef, payload, { merge: true });
+        if (targetUid === currentUser.uid) {
+          hasFilledProfile = true;
+        }
+        alert("Lưu thông tin thành công!");
+        switchTab('tab-profiles');
+      } catch (e) {
+        alert("Lỗi lưu dữ liệu: " + e.message);
+      }
+      globalLoading.classList.remove('active');
+    });
+
+    // ===== TAB 2 Logic =====
+    async function loadProfiles() {
+      const grid = document.getElementById('profile-grid');
+      grid.innerHTML = '<p style="color:rgba(255,255,255,0.5);">Đang tải dữ liệu...</p>';
+
+      try {
+        window.cachedRoles = await loadRoles();
+        const querySnapshot = await getDocs(collection(db, "profiles"));
+        allProfiles = [];
+        querySnapshot.forEach((doc) => {
+          allProfiles.push({ id: doc.id, ...doc.data() });
+        });
+
+        renderProfiles();
+      } catch (e) {
+        grid.innerHTML = '<p style="color:#ff6b6b">Lỗi tải danh sách</p>';
+      }
+    }
+
+    function renderProfiles() {
+      const grid = document.getElementById('profile-grid');
+      grid.innerHTML = '';
+
+      if (allProfiles.length === 0) {
+        grid.innerHTML = '<p style="color:rgba(255,255,255,0.5);">Chưa có profile nào được xác thực.</p>';
+        return;
+      }
+
+      allProfiles.forEach(p => {
+        const tagClass = p.communityTag ? `tag-${p.communityTag}` : `tag-none`;
+        const tagText = p.communityTag || "+ TAG";
+
+        let roleTagHTML = '';
+        if (p.email && window.cachedRoles) {
+          const e = p.email.toLowerCase();
+          if (window.cachedRoles.admins && window.cachedRoles.admins.some(x => x.toLowerCase() === e)) {
+            roleTagHTML = `<div class="pc-tag" style="color: #ff6b6b; border-color: #ff6b6b; background: rgba(255,107,107,0.1); cursor: default; margin-right: 8px;">ADMIN</div>`;
+          } else if (window.cachedRoles.owners && window.cachedRoles.owners.some(x => x.toLowerCase() === e)) {
+            roleTagHTML = `<div class="pc-tag" style="color: #fcc419; border-color: #fcc419; background: rgba(252,196,25,0.1); cursor: default; margin-right: 8px;">OWNER</div>`;
+          } else if (window.cachedRoles.staffs && window.cachedRoles.staffs.some(x => x.toLowerCase() === e)) {
+            roleTagHTML = `<div class="pc-tag" style="color: #339af0; border-color: #339af0; background: rgba(51,154,240,0.1); cursor: default; margin-right: 8px;">STAFF</div>`;
+          }
+        }
+
+        const isOwner = currentUser && (currentUser.uid === p.id || currentUserRole === 'admin' || currentUserRole === 'staff');
+        let pAvatar = p.avatarURL || 'sh5.jpg'; // fallback
+
+        // Store music URL in map to avoid URL escaping issues in onclick
+        if (p.musicURL) {
+          musicUrlMap[p.id] = p.musicURL;
+        }
+
+        const card = document.createElement('div');
+        card.className = `profile-card ${playingAudioId === p.id ? 'playing' : ''}`;
+        card.innerHTML = `
+          <div class="pc-avatar"><img src="${pAvatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+          <div class="pc-info">
+            <div>
+              <div class="pc-header">
+                <div class="pc-name">${p.displayName || 'Vô Danh'}</div>
+                <div style="display:flex; align-items:center;">
+                  ${roleTagHTML}
+                  <div class="pc-tag ${tagClass}" onclick="openTagModal('${p.id}')">${tagText}</div>
+                </div>
+              </div>
+              <div class="pc-note">${p.note || '...'}</div>
+            </div>
+            
+            <div class="pc-actions">
+              <div class="action-left" style="display: flex; gap: 10px;">
+                ${isOwner ? `<button class="btn-circle btn-edit" onclick="editProfile('${p.id}')"><i class="fa-solid fa-pen"></i></button>` : ''}
+                ${(currentUser && (currentUserRole === 'admin' || currentUserRole === 'staff')) ? `<button class="btn-circle btn-delete" onclick="deleteProfile('${p.id}')" style="color:#ff6b6b; border-color:rgba(255,107,107,0.4);" onmouseover="this.style.background='rgba(255,107,107,0.2)'" onmouseout="this.style.background='transparent'"><i class="fa-solid fa-trash"></i></button>` : ''}
+                ${(!isOwner && (!currentUser || currentUser.email !== ADMIN_EMAIL)) ? '<div></div>' : ''}
+              </div>
+              <div style="display: flex; gap: 10px;">
+                ${p.musicURL ? `<button class="btn-circle btn-music ${playingAudioId === p.id ? 'active' : ''}" onclick="togglePersonalMusic('${p.id}')"><i class="fa-solid fa-music"></i></button>` : ''}
+                <button class="btn-circle" onclick="viewDetails('${p.id}')"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Modal Details (Trang hiển thị ngang)
+    window.viewDetails = function (uid) {
+      const p = allProfiles.find(x => x.id === uid);
+      if (!p) return;
+      // We can use alert or modal. Let's use a simple native alert for demo, or better: build a detail modal later if needed.
+      let txt = `THÔNG TIN: ${p.displayName}\n`;
+      txt += `Tuổi: ${p.birthYear}\nThành phố: ${p.city}\n`;
+      if (currentUser && currentUser.email === ADMIN_EMAIL) {
+        txt += `SĐT: ${p.phone}\nEmail: ${p.email}\n`;
+      }
+      txt += `Roblox: ${p.robloxUsername} ${p.robloxVerified ? '(Đã xác minh)' : '(Chưa xác minh)'}\n`;
+      txt += `Ghi chú: ${p.note}`;
+      alert(txt); // Basic implementation for detail view
+    }
+
+    // Tag Modal
+    const tagModal = document.getElementById('tag-modal');
+    let editingTagUid = null;
+
+    window.openTagModal = function (uid) {
+      // Only allow owner or admin to edit tag
+      if (currentUser.uid !== uid && currentUser.email !== ADMIN_EMAIL) {
+        return alert("Chỉ chủ sở hữu mới có thể đổi Tag cộng đồng.");
+      }
+      editingTagUid = uid;
+      renderTagList();
+      tagModal.classList.add('active');
+    }
+
+    window.closeTagModal = function () {
+      tagModal.classList.remove('active');
+    }
+
+    function renderTagList() {
+      const list = document.getElementById('tag-list-container');
+      list.innerHTML = '';
+      communityTags.forEach(tag => {
+        const div = document.createElement('div');
+        div.className = 'tag-item';
+        div.textContent = tag;
+        div.onclick = () => selectTag(tag);
+        list.appendChild(div);
+      });
+    }
+
+    async function selectTag(tag) {
+      if (!editingTagUid) return;
+      globalLoading.classList.add('active');
+      try {
+        await updateDoc(doc(db, "profiles", editingTagUid), { communityTag: tag });
+        const p = allProfiles.find(x => x.id === editingTagUid);
+        if (p) p.communityTag = tag;
+        renderProfiles();
+        closeTagModal();
+      } catch (e) { alert("Lỗi:" + e.message); }
+      globalLoading.classList.remove('active');
+    }
+
+    window.addAdminTag = async function () {
+      const newTag = document.getElementById('new-tag-input').value.trim();
+      if (!newTag) return;
+      communityTags.push(newTag);
+      try {
+        await setDoc(doc(db, "settings", "communityTags"), { tags: communityTags }, { merge: true });
+        document.getElementById('new-tag-input').value = '';
+        renderTagList();
+      } catch (e) { alert(e.message); }
+    }
+
+    // Music Player Logic - URL is looked up from musicUrlMap to avoid escaping issues
+    window.togglePersonalMusic = function (uid) {
+      const url = musicUrlMap[uid];
+      if (!url) {
+        alert("Không tìm thấy link nhạc cho profile này.");
+        return;
+      }
+
+      if (playingAudioId === uid) {
+        // Pausing
+        personalAudio.pause();
+        personalAudio.currentTime = 0;
+        playingAudioId = null;
+        bc.postMessage({ type: 'personal_music', playing: false });
+        renderProfiles();
+        return;
+      }
+
+      // Stop any current playback completely first
+      playingAudioId = null;
+      personalAudio.pause();
+      personalAudio.currentTime = 0;
+      personalAudio.removeAttribute('crossorigin');
+
+      // Set new source and wait for it to be ready
+      personalAudio.src = url;
+      personalAudio.load();
+
+      // Update UI to show loading state
+      renderProfiles();
+
+      // Wait for audio to be ready before playing
+      personalAudio.oncanplay = function () {
+        personalAudio.oncanplay = null; // Remove listener after first trigger
+        personalAudio.onerror = null;
+
+        const playPromise = personalAudio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            playingAudioId = uid;
+            bc.postMessage({ type: 'personal_music', playing: true });
+            renderProfiles();
+          }).catch(e => {
+            console.error("Music play error:", e);
+            // Ignore "interrupted" errors (user clicked something else quickly)
+            if (e.name === 'AbortError') {
+              console.log("Play was interrupted, ignoring.");
+              return;
+            }
+            alert("Không thể phát nhạc.\nLink: " + url + "\n\nLỗi: " + e.message + "\n\nHãy kiểm tra link có đúng định dạng .mp3/.ogg/.wav không.");
+            playingAudioId = null;
+            renderProfiles();
+          });
+        }
+      };
+
+      personalAudio.onerror = function () {
+        personalAudio.oncanplay = null;
+        personalAudio.onerror = null;
+        alert("Không thể tải nhạc.\nLink: " + url + "\n\nHãy kiểm tra link có đúng định dạng .mp3/.ogg/.wav không.");
+        playingAudioId = null;
+        renderProfiles();
+      };
+    }
+
+    personalAudio.addEventListener('ended', () => {
+      playingAudioId = null;
+      bc.postMessage({ type: 'personal_music', playing: false }); // resume background music
+      renderProfiles();
+    });
+
+
+
+  </script>
+  <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+
+  <!-- NAV BAR -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <div class="nav-logo" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-house"></i>
+      </div>
+      <div class="nav-links">
+        <a href="congdong.html">Cộng đồng</a>
+        <a href="shop.html">Shop</a>
+        <a href="xacthuc.html" class="active">Xác thực</a>
+        <a href="clan.html">Clan</a>
+        <a href="event.html" id="link-event">Sự kiện</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-bell" id="nav-bell" title="Thông báo">
+        <i class="fa-solid fa-bell"></i>
+        <span class="bell-badge" id="bell-badge"></span>
+      </div>
+      <a href="taikhoan.html" class="nav-account-text" id="link-taikhoan">Tài khoản</a>
+      <a href="taikhoan.html">
+        <div class="nav-avatar" id="nav-avatar"><i class="fa-solid fa-user"></i></div>
+      </a>
+
+      <div class="nav-theme-toggle" id="theme-toggle" title="Light/Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- RESTRICTED MESSAGE -->
+  <div id="restricted-msg" class="restricted-msg" style="margin-top: 100px;">
+    <h2>Yêu cầu đăng nhập</h2>
+    <p>Thuộc tính này chỉ dành cho người dùng đã đăng nhập hệ thống.</p>
+    <a href="taikhoan.html"
+      style="display:inline-block; margin-top:15px; padding: 10px 20px; border:1px solid #fff; border-radius:8px;">Đến
+      trang Đăng Nhập</a>
+  </div>
+
+  <!-- MAIN AREA -->
+  <main class="main-content" id="main-content" style="display:none;">
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-form')">Hồ sơ cá nhân</button>
+      <button class="tab-btn" onclick="switchTab('tab-profiles')">Cộng đồng Profile</button>
+    </div>
+
+    <!-- TAB 1: FORM -->
+    <div id="tab-form" class="tab-content active">
+      <div class="verify-box">
+        <form id="verify-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Tên hiển thị</label>
+              <input type="text" id="v-name" class="form-control" required placeholder="Nhập tên...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Năm sinh</label>
+              <input type="number" id="v-dob" class="form-control" required placeholder="Ví dụ: 2005" max="2025"
+                min="1950">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Thành phố</label>
+              <input type="text" id="v-city" class="form-control" placeholder="Hà Nội, TP.HCM...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số điện thoại</label>
+              <input type="text" id="v-phone" class="form-control" placeholder="Zalo / SĐT..." required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Email liên hệ</label>
+              <input type="email" id="v-email" class="form-control" placeholder="Email..." required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tải lên Avatar (img/jpg)</label>
+              <input type="file" id="v-avatar" class="form-control" accept="image/*">
+              <img id="avatar-preview" class="avatar-preview" src="">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nhạc cá nhân (Sử dụng catbox.moe)</label>
+              <input type="url" id="v-music" class="form-control" placeholder="https://files.catbox.moe/...">
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label">Ghi chú cá nhân</label>
+              <textarea id="v-note" class="form-control" rows="3"
+                placeholder="Viết giới thiệu về bản thân..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <div class="roblox-box">
+                <label class="form-label">Xác minh Roblox</label>
+                <input type="text" id="v-rbx" class="form-control" placeholder="Tên đăng nhập Roblox (Username)"
+                  data-verified="false">
+                <div style="font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 10px;">
+                  1. Copy mã bên dưới và dán vào phần "Bio" (Tiểu sử) trên Roblox của bạn.<br>
+                  2. Vui lòng nhập đúng username,có viết hoa và thường theo tên bạn. <br>
+                  3. Nhấn nút "Kiểm tra xác nhận".
+                </div>
+                <div class="roblox-code-display" id="rbx-code-display">SH5-XXXX</div>
+                <button type="button" class="btn-verify-rbx" onclick="verifyRoblox()">Kiểm tra xác nhận</button>
+                <div class="status-msg" id="rbx-status">Chưa xác minh</div>
+              </div>
+            </div>
+
+          </div>
+          <button type="submit" class="btn-submit">LƯU HỒ SƠ & XONG</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 2: PROFILES -->
+    <div id="tab-profiles" class="tab-content">
+      <div id="profile-grid" class="profile-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+
+  </main>
+
+  <div class="bottom-bar">
+    <div class="music-disc"><i class="fa-solid fa-music" style="font-size:12px; color:rgba(255,255,255,0.3)"></i></div>
+  </div>
+
+
+
+  <!-- Tag Selection Modal -->
+  <div class="modal-overlay" id="tag-modal">
+    <div class="modal-box">
+      <i class="fa-solid fa-xmark modal-close" onclick="closeTagModal()"></i>
+      <h3 style="text-transform: uppercase; margin-bottom: 10px; font-family: 'Oswald';">Chọn Tag Cộng Đồng</h3>
+      <div class="tag-list" id="tag-list-container"></div>
+
+      <div class="admin-tag-add" id="admin-tag-add">
+        <label class="form-label">Admin: Thêm tag mới</label>
+        <div style="display:flex; gap:10px;">
+          <input type="text" id="new-tag-input" class="form-control" placeholder="Tên tag...">
+          <button class="btn-submit" style="margin-top:0; padding:10px;" onclick="addAdminTag()">Thêm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global loading -->
+  <div id="global-loading">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Đang tải...</div>
+  </div>
+
+  <script type="module" src="notif-popup.js"></script>
+  <script src="theme.js"></script>
+</body>
+
+</html>

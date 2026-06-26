@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Silver Hat 5 - Admin duyệt đơn shop.">
+  <title>Duyệt shop (Admin) </title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Pacifico&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Oswald', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px 80px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #666;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 20%, rgba(99, 207, 255, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 85% 75%, rgba(168, 100, 255, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 1000px;
+      animation: fadeInUp 0.5s ease forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .page-title-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .page-title-text .accent {
+      color: #63cfff;
+    }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99, 207, 255, 0.12);
+      border: 1px solid rgba(99, 207, 255, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: #63cfff;
+      margin-left: auto;
+    }
+
+    /* Tab system */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 9px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .tab-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #ff6b6b;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 10px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    /* Access denied */
+    .access-denied {
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .access-denied i {
+      font-size: 52px;
+      color: rgba(255, 107, 107, 0.4);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .access-denied h3 {
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      color: #ff6b6b;
+    }
+
+    .access-denied p {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toolbar-title {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pending-count {
+      background: rgba(255, 193, 66, 0.15);
+      border: 1px solid rgba(255, 193, 66, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 12px;
+      color: #fbc531;
+    }
+
+    .btn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 9px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-approve {
+      background: rgba(81, 207, 102, 0.15);
+      border-color: rgba(81, 207, 102, 0.4);
+      color: #51cf66;
+      font-size: 12px;
+      padding: 7px 14px;
+    }
+
+    .btn-approve:hover {
+      background: rgba(81, 207, 102, 0.3);
+    }
+
+    .btn-reject {
+      background: rgba(255, 107, 107, 0.12);
+      border-color: rgba(255, 107, 107, 0.35);
+      color: #ff6b6b;
+      font-size: 12px;
+      padding: 7px 14px;
+    }
+
+    .btn-reject:hover {
+      background: rgba(255, 107, 107, 0.25);
+    }
+
+    /* Orders list */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .order-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .order-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .order-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .order-id {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .order-buyer {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .order-time {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .order-type-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-family: 'Cascadia Mono', monospace;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-game {
+      background: rgba(99, 207, 255, 0.12);
+      border: 1px solid rgba(99, 207, 255, 0.3);
+      color: #63cfff;
+    }
+
+    .badge-delivery {
+      background: rgba(251, 197, 49, 0.12);
+      border: 1px solid rgba(251, 197, 49, 0.3);
+      color: #fbc531;
+    }
+
+    .badge-contact {
+      background: rgba(168, 100, 255, 0.12);
+      border: 1px solid rgba(168, 100, 255, 0.3);
+      color: #a864ff;
+    }
+
+    .order-product {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .order-product-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .order-product-img i {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .order-product-info {
+      flex: 1;
+    }
+
+    .order-product-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .order-product-price {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: #fbc531;
+    }
+
+    .order-product-qty {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 2px;
+    }
+
+    .order-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: 'Cascadia Mono', monospace;
+    }
+
+    .detail-value {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .order-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .note-input {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .note-input:focus {
+      border-color: rgba(99, 207, 255, 0.5);
+    }
+
+    .note-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 50px 0;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .empty-state i {
+      font-size: 40px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .empty-state p {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+    }
+
+    /* Message */
+    .msg-area {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      text-align: center;
+      min-height: 22px;
+      margin-bottom: 14px;
+    }
+
+    .text-success {
+      color: #51cf66;
+    }
+
+    .text-error {
+      color: #ff6b6b;
+    }
+
+    /* Loading overlay */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    /* Tab panel */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+  </style>
+
+  <script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { doc, getDoc, collection, query, where, getDocs, updateDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { auth, db, getUserRole } from "./auth.js";
+
+    function showMsg(text, isError = false) {
+      const el = document.getElementById('msg-area');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'msg-area ' + (isError ? 'text-error' : 'text-success');
+      setTimeout(() => { if (el) el.textContent = ''; }, 4000);
+    }
+
+    function setLoading(b) {
+      const el = document.getElementById('loading-overlay');
+      if (el) el.style.display = b ? 'flex' : 'none';
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '';
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function typeLabel(type) {
+      if (type === 'game') return '<span class="order-type-badge badge-game"><i class="fa-solid fa-gamepad"></i> Vật phẩm Game</span>';
+      if (type === 'delivery') return '<span class="order-type-badge badge-delivery"><i class="fa-solid fa-truck"></i> Giao hàng</span>';
+      return '<span class="order-type-badge badge-contact"><i class="fa-solid fa-link"></i> Liên hệ</span>';
+    }
+
+    function buildDetailHTML(data) {
+      let html = '';
+      if (data.type === 'game') {
+        html += `
+          <div class="detail-item"><span class="detail-label">Tên game</span><span class="detail-value">${data.gameName || '—'}</span></div>
+          <div class="detail-item"><span class="detail-label">Số lượng</span><span class="detail-value">${data.quantity || 1}</span></div>
+          <div class="detail-item"><span class="detail-label">Ghi chú</span><span class="detail-value">${data.buyerNote || 'Không có'}</span></div>
+          <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">${data.buyerEmail || '—'}</span></div>
+        `;
+      } else if (data.type === 'delivery') {
+        html += `
+          <div class="detail-item"><span class="detail-label">Tên người nhận</span><span class="detail-value">${data.recipientName || '—'}</span></div>
+          <div class="detail-item"><span class="detail-label">SĐT</span><span class="detail-value">${data.recipientPhone || '—'}</span></div>
+          <div class="detail-item"><span class="detail-label">Địa chỉ</span><span class="detail-value">${data.recipientAddress || '—'}</span></div>
+          <div class="detail-item"><span class="detail-label">Số lượng</span><span class="detail-value">${data.quantity || 1}</span></div>
+          <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">${data.buyerEmail || '—'}</span></div>
+        `;
+      }
+      return html;
+    }
+
+    function renderOrders(orders, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-check-circle" style="color:rgba(81,207,102,0.3);"></i>
+            <p>Không có đơn nào cần duyệt.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      orders.forEach(o => {
+        const div = document.createElement('div');
+        div.className = 'order-card';
+        div.id = `order-card-${o.id}`;
+
+        const imgHTML = o.productImage
+          ? `<img src="${o.productImage}" alt="">`
+          : `<i class="fa-solid fa-box"></i>`;
+
+        const formatter = new Intl.NumberFormat('vi-VN');
+
+        div.innerHTML = `
+          <div class="order-header">
+            <div class="order-meta">
+              <span class="order-id">ID: ${o.id}</span>
+              <span class="order-buyer"><i class="fa-solid fa-user" style="opacity:0.5;margin-right:5px;"></i>${o.buyerEmail || '—'}</span>
+              <span class="order-time"><i class="fa-regular fa-clock" style="margin-right:4px;"></i>${formatTime(o.createdAt)}</span>
+            </div>
+            ${typeLabel(o.type)}
+          </div>
+
+          <div class="order-product">
+            <div class="order-product-img">${imgHTML}</div>
+            <div class="order-product-info">
+              <div class="order-product-name">${o.productName || 'Sản phẩm'}</div>
+              <div class="order-product-price">${formatter.format(o.totalPrice || 0)} VNĐ</div>
+              <div class="order-product-qty">x${o.quantity || 1} sản phẩm</div>
+            </div>
+          </div>
+
+          <div class="order-details">${buildDetailHTML(o)}</div>
+
+          <div class="order-actions">
+            <input type="text" class="note-input" id="note-${o.id}" placeholder="Ghi chú gửi tới khách hàng (bắt buộc khi duyệt)...">
+            <button class="btn btn-approve" onclick="window.approveShopOrder('${o.id}', '${o.buyerUid}', '${o.productId}')">
+              <i class="fa-solid fa-check"></i> Duyệt
+            </button>
+            <button class="btn btn-reject" onclick="window.rejectShopOrder('${o.id}', '${o.buyerUid}', '${o.productId}', ${o.quantity || 1})">
+              <i class="fa-solid fa-xmark"></i> Từ chối
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    async function loadShopOrders() {
+      setLoading(true);
+      try {
+        const q = query(collection(db, "shop_orders"), where("status", "==", "pending"));
+        const snap = await getDocs(q);
+
+        const all = [];
+        snap.forEach(d => all.push({ id: d.id, ...d.data() }));
+
+        // Sort by time desc
+        all.sort((a, b) => {
+          const ta = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : new Date(a.createdAt || 0).getTime();
+          const tb = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : new Date(b.createdAt || 0).getTime();
+          return tb - ta;
+        });
+
+        const gameOrders = all.filter(o => o.type === 'game');
+        const deliveryOrders = all.filter(o => o.type === 'delivery');
+
+        // Update tab counts
+        const gCount = document.getElementById('tab-count-game');
+        const dCount = document.getElementById('tab-count-delivery');
+        const aCount = document.getElementById('tab-count-all');
+        if (gCount) gCount.textContent = gameOrders.length || '';
+        if (dCount) dCount.textContent = deliveryOrders.length || '';
+        if (aCount) aCount.textContent = all.length || '';
+
+        const countEl = document.getElementById('pending-count');
+        if (countEl) countEl.textContent = all.length + ' đơn chờ';
+
+        renderOrders(all, 'orders-all');
+        renderOrders(gameOrders, 'orders-game');
+        renderOrders(deliveryOrders, 'orders-delivery');
+      } catch (e) {
+        showMsg('Lỗi tải dữ liệu: ' + e.message, true);
+      }
+      setLoading(false);
+    }
+
+    // Gửi thông báo tới user
+    async function sendNotification(uid, title, message, type = 'shop') {
+      if (!uid || !db) return;
+      try {
+        await addDoc(collection(db, "notifications"), {
+          uid: uid,
+          title: title,
+          message: message,
+          type: type,
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      } catch (e) {
+        console.warn("Lỗi gửi thông báo:", e);
+      }
+    }
+
+    window.approveShopOrder = async function (orderId, buyerUid, productId) {
+      const noteEl = document.getElementById('note-' + orderId);
+      const note = noteEl ? noteEl.value.trim() : '';
+      if (!note) {
+        showMsg('Vui lòng nhập ghi chú để gửi thông báo cho khách!', true);
+        if (noteEl) { noteEl.focus(); noteEl.style.borderColor = 'rgba(255,107,107,0.6)'; }
+        return;
+      }
+
+      if (!confirm('Xác nhận duyệt đơn hàng này?')) return;
+
+      setLoading(true);
+      try {
+        // Cập nhật trạng thái đơn
+        await updateDoc(doc(db, "shop_orders", orderId), {
+          status: "approved",
+          approvedAt: serverTimestamp(),
+          adminNote: note
+        });
+
+        // Gửi thông báo tới người mua
+        await sendNotification(
+          buyerUid,
+          '🎉 Đơn hàng đã được duyệt!',
+          note,
+          'shop_approved'
+        );
+
+        showMsg('✓ Đã duyệt đơn và gửi thông báo cho khách!');
+        loadShopOrders();
+      } catch (e) {
+        showMsg('Lỗi: ' + e.message, true);
+      }
+      setLoading(false);
+    };
+
+    window.rejectShopOrder = async function (orderId, buyerUid, productId, qty) {
+      const noteEl = document.getElementById('note-' + orderId);
+      const note = noteEl ? noteEl.value.trim() : '';
+      const reason = note || 'Đơn hàng bị từ chối bởi admin.';
+
+      if (!confirm('Xác nhận TỪ CHỐI đơn hàng này? Sản phẩm sẽ được trả lại shop.')) return;
+
+      setLoading(true);
+      try {
+        // Cập nhật trạng thái đơn
+        await updateDoc(doc(db, "shop_orders", orderId), {
+          status: "rejected",
+          rejectedAt: serverTimestamp(),
+          adminNote: reason
+        });
+
+        // Hoàn lại số lượng sản phẩm vào shop
+        if (productId) {
+          const prodRef = doc(db, "products", productId);
+          const prodDoc = await getDoc(prodRef);
+          if (prodDoc.exists()) {
+            const curr = prodDoc.data().stock || 0;
+            await updateDoc(prodRef, { stock: curr + qty, available: true });
+          }
+        }
+
+        // Gửi thông báo từ chối tới người mua
+        await sendNotification(
+          buyerUid,
+          '❌ Đơn hàng bị từ chối',
+          reason,
+          'shop_rejected'
+        );
+
+        showMsg('✓ Đã từ chối đơn và hoàn lại sản phẩm vào shop!');
+        loadShopOrders();
+      } catch (e) {
+        showMsg('Lỗi: ' + e.message, true);
+      }
+      setLoading(false);
+    };
+
+    window.refreshShopOrders = function () { loadShopOrders(); };
+
+    // Tab switching
+    window.switchTab = function (tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-btn-' + tab).classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    };
+
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const role = await getUserRole(user.email);
+          if (role === 'admin' || role === 'staff') {
+            document.getElementById('access-denied').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+            loadShopOrders();
+            return;
+          }
+        }
+        document.getElementById('access-denied').style.display = 'block';
+        document.getElementById('admin-content').style.display = 'none';
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="page-header">
+      <a href="taikhoan.html" class="back-btn" title="Quay lại tài khoản">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="page-title-text">Duyệt <span class="accent">Shop</span></div>
+      <div class="admin-badge">
+        <i class="fa-solid fa-store"></i> Admin / Staff
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <div id="loading-overlay" class="loading-overlay"><span>ĐANG XỬ LÝ...</span></div>
+
+      <!-- Access denied -->
+      <div id="access-denied" class="access-denied">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Truy cập bị từ chối</h3>
+        <p>Chỉ quản trị viên mới có thể truy cập trang này.</p>
+      </div>
+
+      <!-- Admin content -->
+      <div id="admin-content" style="display:none;">
+        <div class="toolbar">
+          <div class="toolbar-title">
+            <i class="fa-solid fa-clock" style="color:#fbc531;"></i>&nbsp; Đơn Shop Chờ Duyệt
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="pending-count" id="pending-count">0 đơn chờ</span>
+            <button class="btn" onclick="refreshShopOrders()">
+              <i class="fa-solid fa-rotate-right"></i>&nbsp; Làm mới
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-btn-all" onclick="switchTab('all')">
+            Tất cả <span class="tab-count" id="tab-count-all"></span>
+          </button>
+          <button class="tab-btn" id="tab-btn-game" onclick="switchTab('game')">
+            <i class="fa-solid fa-gamepad"></i> Vật phẩm Game <span class="tab-count" id="tab-count-game"></span>
+          </button>
+          <button class="tab-btn" id="tab-btn-delivery" onclick="switchTab('delivery')">
+            <i class="fa-solid fa-truck"></i> Giao hàng <span class="tab-count" id="tab-count-delivery"></span>
+          </button>
+        </div>
+
+        <div id="msg-area" class="msg-area"></div>
+
+        <!-- Tab panels -->
+        <div class="tab-panel active" id="panel-all">
+          <div class="orders-list" id="orders-all">
+            <div class="empty-state">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <p>Đang tải đơn hàng...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-game">
+          <div class="orders-list" id="orders-game"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-delivery">
+          <div class="orders-list" id="orders-delivery"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <script src="global-loading.js"></script>
+</body>
+
+</html>

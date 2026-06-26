@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GUNSFAKE - Silver Hat 5 Community">
+  <title>SH5</title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* === IFRAME === */
+    #content-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 1;
+    }
+
+    /* === CANVAS VISUALIZER (on top of iframe, no pointer events) === */
+    #music-visualizer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* === FLOATING MUSIC DISC BUTTON === */
+    #music-fab {
+      position: fixed;
+      bottom: 10px;
+      left: 28px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 1000;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      animation: spin-disc 4s linear infinite;
+    }
+
+    #music-fab:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
+    }
+
+    #music-fab img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #music-fab.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes spin-disc {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* === MUSIC POPUP === */
+    #music-popup {
+      position: fixed;
+      width: 300px;
+      background: rgba(12, 12, 12, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px;
+      z-index: 1001;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      bottom: 56px;
+      left: 28px;
+    }
+
+    #btn-close-popup {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: monospace;
+      font-size: 16px;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    #btn-close-popup:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    #popup-disc {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+      margin-bottom: 18px;
+      animation: spin-disc 4s linear infinite;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    #popup-disc.paused {
+      animation-play-state: paused;
+    }
+
+    #popup-disc img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .popup-title {
+      font-size: 17px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .popup-subtitle {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 18px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .player-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .player-controls button {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 16px;
+      border-radius: 12px;
+      height: 40px;
+      cursor: pointer;
+      transition: all 0.25s;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .player-controls button:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    #btn-toggle-play {
+      flex: 2;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* === ADMIN PANEL === */
+    #admin-music-panel {
+      width: 100%;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: none;
+      flex-direction: column;
+    }
+
+    #admin-music-panel h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #51cf66;
+    }
+
+    .admin-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+    }
+
+    .admin-file-label {
+      font-size: 11px;
+      color: #aaa;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    #btn-upload-music {
+      width: 100%;
+      background: #51cf66;
+      color: #000;
+      border: none;
+      font-weight: bold;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 15px;
+      font-family: 'Oswald', sans-serif;
+    }
+
+    #btn-upload-music:hover {
+      background: #40c057;
+    }
+
+    .admin-song-list {
+      max-height: 120px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .admin-song-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .admin-song-name {
+      font-size: 11px;
+      font-family: sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 150px;
+    }
+
+    .admin-btn-del {
+      background: rgba(255, 60, 60, 0.2);
+      color: #ff5c5c;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      cursor: pointer;
+      font-size: 10px;
+    }
+
+    .admin-btn-del:hover {
+      background: #ff5c5c;
+      color: #fff;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+      #music-fab {
+        bottom: 10px;
+        left: 14px;
+        width: 28px;
+        height: 28px;
+      }
+
+      #music-popup {
+        left: 14px;
+        bottom: 48px;
+        width: 260px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Iframe loads content pages -->
+  <iframe id="content-frame" allowfullscreen></iframe>
+
+  <!-- Background Video Overlay (mờ mờ, không cản tương tác) -->
+  <video id="bg-video" autoplay loop muted playsinline style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 1s;"></video>
+
+  <!-- Canvas visualizer overlays on top -->
+  <canvas id="music-visualizer" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2;"></canvas>
+
+  <!-- Floating music disc button -->
+  <div id="music-fab" class="paused" title="Mở trình phát nhạc">
+    <img src="disc.jpg" onerror="this.src='sh5.jpg'" alt="Music">
+  </div>
+
+  <!-- Music popup panel -->
+  <div id="music-popup">
+    <button id="btn-close-popup" title="Đóng">✕</button>
+    <div id="popup-disc" class="paused">
+      <img id="music-disc-img" src="disc.jpg" onerror="this.src='sh5.jpg'" alt="Disc">
+    </div>
+    <div class="popup-title" id="music-title">Đang tải nhạc...</div>
+    <div class="popup-subtitle">SH5 on top</div>
+
+    <div class="player-controls">
+      <button id="btn-prev-song" title="Bài trước"><i class="fa-solid fa-backward-step"></i></button>
+      <button id="btn-toggle-play"><i class="fa-solid fa-play" style="margin-right:8px;"></i> BẬT NHẠC</button>
+      <button id="btn-next-song" title="Bài tiếp"><i class="fa-solid fa-forward-step"></i></button>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-music-panel">
+      <h3><i class="fa-solid fa-shield-halved"></i> Admin: Quản lý Nhạc</h3>
+
+      <input type="text" id="admin-music-name" class="admin-input" placeholder="Tên bài hát (VD: Legends Never Die)">
+
+      <span class="admin-file-label">Link MP3 (tải lên catbox.moe rồi dán link):</span>
+      <input type="text" id="admin-music-mp3" class="admin-input" placeholder="https://files.catbox.moe/xxxxx.mp3">
+
+      <span class="admin-file-label">Link ảnh bìa (tuỳ chọn):</span>
+      <input type="text" id="admin-music-img" class="admin-input" placeholder="https://files.catbox.moe/xxxxx.jpg">
+
+      <span class="admin-file-label">Link video nền (tuỳ chọn):</span>
+      <input type="text" id="admin-music-video" class="admin-input" placeholder="https://files.catbox.moe/xxxxx.mp4">
+
+      <button id="btn-upload-music"><i class="fa-solid fa-plus"></i> THÊM BÀI HÁT</button>
+
+      <div class="admin-song-list" id="admin-song-list">
+        <!-- List inserted by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio element (persists because it's in the shell) -->
+  <audio id="sh5-audio" src=""></audio>
+
+  <script type="module" src="global-audio-visualizer.js"></script>
+  <script src="kun_prompt.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+
+</html>

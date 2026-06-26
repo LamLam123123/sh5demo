@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GUNSFAKE - Quản lý nhân sự Admin/Staff/Owner.">
+  <title>Quản lí giới trẻ</title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Oswald', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px 60px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #666;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 30% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 75% 75%, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 800px;
+      animation: fadeInUp 0.5s ease forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .page-title-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .page-title-text .accent {
+      color: #3b82f6;
+    }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: #60a5fa;
+      margin-left: auto;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    /* Access denied */
+    .access-denied {
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .access-denied i {
+      font-size: 52px;
+      color: rgba(255, 107, 107, 0.4);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .access-denied h3 {
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      color: #ff6b6b;
+    }
+
+    .access-denied p {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Role Tabs */
+    .role-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .role-tab {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .role-tab:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    .role-tab.active-admin {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+    }
+
+    .role-tab.active-staff {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #3b82f6;
+    }
+
+    .role-tab.active-owner {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #22c55e;
+    }
+
+    /* Role panel */
+    .role-panel {
+      display: none;
+    }
+
+    .role-panel.active {
+      display: block;
+    }
+
+    .role-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-panel-title {
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-count {
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+    }
+
+    .role-count-admin {
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .role-count-staff {
+      background: rgba(59, 130, 246, 0.12);
+      color: #3b82f6;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .role-count-owner {
+      background: rgba(34, 197, 94, 0.12);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .role-desc {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 16px;
+      line-height: 1.6;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Member list */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s;
+    }
+
+    .member-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .member-email {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .member-email i {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 12px;
+    }
+
+    .member-default {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-remove {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      background: transparent;
+      color: rgba(255, 107, 107, 0.5);
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-remove:hover {
+      background: rgba(255, 107, 107, 0.15);
+      color: #ff6b6b;
+      border-color: rgba(255, 107, 107, 0.5);
+    }
+
+    .empty-list {
+      text-align: center;
+      padding: 30px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Add form */
+    .add-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .add-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .add-input:focus {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .add-input::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-add {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #fff;
+      color: #000;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      background: #e0e0e0;
+      transform: translateY(-1px);
+    }
+
+    /* Message */
+    .msg-area {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      text-align: center;
+      min-height: 22px;
+      margin-bottom: 14px;
+    }
+
+    .text-success {
+      color: #51cf66;
+    }
+
+    .text-error {
+      color: #ff6b6b;
+    }
+
+    /* Loading */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .role-tabs {
+        flex-direction: column;
+      }
+
+      .add-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+  <script type="module">
+    import { app, auth, db, getUserRole, loadRoles, invalidateRolesCache, DEFAULT_ADMIN_EMAIL } from "./auth.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    let currentRole = null;
+    let activeTab = 'admins';
+
+    function showMsg(text, isError = false) {
+      const el = document.getElementById('msg-area');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'msg-area ' + (isError ? 'text-error' : 'text-success');
+      setTimeout(() => { if (el) el.textContent = ''; }, 4000);
+    }
+
+    function setLoading(b) {
+      const el = document.getElementById('loading-overlay');
+      if (el) el.style.display = b ? 'flex' : 'none';
+    }
+
+    // Switch tab
+    window.switchRoleTab = function (tab) {
+      activeTab = tab;
+      document.querySelectorAll('.role-tab').forEach(t => {
+        t.classList.remove('active-admin', 'active-staff', 'active-owner');
+      });
+      document.querySelectorAll('.role-panel').forEach(p => p.classList.remove('active'));
+
+      const tabBtn = document.querySelector(`[data-tab="${tab}"]`);
+      if (tabBtn) tabBtn.classList.add('active-' + tab.replace('s', '').replace('admin', 'admin').replace('staff', 'staff').replace('owner', 'owner'));
+
+      // Fix tab active class logic
+      if (tab === 'admins') tabBtn.classList.add('active-admin');
+      else if (tab === 'staffs') tabBtn.classList.add('active-staff');
+      else if (tab === 'owners') tabBtn.classList.add('active-owner');
+
+      const panel = document.getElementById('panel-' + tab);
+      if (panel) panel.classList.add('active');
+
+      renderRoleList(tab);
+    };
+
+    // Render member list for a role
+    async function renderRoleList(roleType) {
+      const roles = await loadRoles();
+      const emails = roles[roleType] || [];
+      const listEl = document.getElementById('list-' + roleType);
+      const countEl = document.getElementById('count-' + roleType);
+
+      if (countEl) countEl.textContent = emails.length + ' tài khoản';
+
+      if (!listEl) return;
+
+      if (emails.length === 0) {
+        listEl.innerHTML = '<div class="empty-list"><i class="fa-solid fa-users-slash" style="font-size:28px;margin-bottom:10px;display:block;"></i>Chưa có tài khoản nào</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      emails.forEach(email => {
+        const div = document.createElement('div');
+        div.className = 'member-item';
+        const isDefault = email.toLowerCase() === DEFAULT_ADMIN_EMAIL.toLowerCase() && roleType === 'admins';
+        div.innerHTML = `
+          <div class="member-email">
+            <i class="fa-solid fa-envelope"></i>
+            ${email}
+            ${isDefault ? '<span class="member-default">MẶC ĐỊNH</span>' : ''}
+          </div>
+          ${!isDefault ? `<button class="btn-remove" onclick="removeRole('${roleType}', '${email}')" title="Xóa"><i class="fa-solid fa-xmark"></i></button>` : ''}
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    // Add email to role
+    window.addRole = async function (roleType) {
+      const inputId = 'input-' + roleType;
+      const inputEl = document.getElementById(inputId);
+      if (!inputEl) return;
+
+      const email = inputEl.value.trim().toLowerCase();
+      if (!email) return showMsg('Vui lòng nhập email!', true);
+      if (!email.includes('@')) return showMsg('Email không hợp lệ!', true);
+
+      setLoading(true);
+      try {
+        const roles = await loadRoles();
+        const list = roles[roleType] || [];
+
+        if (list.some(e => e.toLowerCase() === email)) {
+          showMsg('Email đã tồn tại trong danh sách!', true);
+          setLoading(false);
+          return;
+        }
+
+        list.push(email);
+        await setDoc(doc(db, "roles", roleType), { emails: list });
+        invalidateRolesCache();
+        inputEl.value = '';
+        showMsg('✓ Đã thêm ' + email + ' thành công!');
+        renderRoleList(roleType);
+      } catch (e) {
+        showMsg('Lỗi: ' + e.message, true);
+      }
+      setLoading(false);
+    };
+
+    // Remove email from role
+    window.removeRole = async function (roleType, email) {
+      if (!confirm(`Xác nhận xóa ${email} khỏi danh sách ${roleType}?`)) return;
+
+      setLoading(true);
+      try {
+        const roles = await loadRoles();
+        let list = roles[roleType] || [];
+        list = list.filter(e => e.toLowerCase() !== email.toLowerCase());
+        await setDoc(doc(db, "roles", roleType), { emails: list });
+        invalidateRolesCache();
+        showMsg('✓ Đã xóa ' + email);
+        renderRoleList(roleType);
+      } catch (e) {
+        showMsg('Lỗi: ' + e.message, true);
+      }
+      setLoading(false);
+    };
+
+    // Auth check
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const role = await getUserRole(user.email);
+          if (role === 'admin') {
+            document.getElementById('access-denied').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+            switchRoleTab('admins');
+          } else {
+            document.getElementById('access-denied').style.display = 'block';
+            document.getElementById('admin-content').style.display = 'none';
+          }
+        } else {
+          document.getElementById('access-denied').style.display = 'block';
+          document.getElementById('admin-content').style.display = 'none';
+        }
+      });
+    }
+  </script>
+  <script src="global-loading.js"></script>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="page-header">
+      <a href="taikhoan.html" class="back-btn" title="Quay lại tài khoản">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="page-title-text">Quản Lý <span class="accent">Nhân Sự</span></div>
+      <div class="admin-badge">
+        <i class="fa-solid fa-user-shield"></i> Admin Only
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <div id="loading-overlay" class="loading-overlay"><span>ĐANG XỬ LÝ...</span></div>
+
+      <!-- Access denied -->
+      <div id="access-denied" class="access-denied">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Truy cập bị từ chối</h3>
+        <p>Chỉ quản trị viên mới có thể truy cập trang này.</p>
+      </div>
+
+      <!-- Admin content -->
+      <div id="admin-content" style="display:none;">
+
+        <div id="msg-area" class="msg-area"></div>
+
+        <!-- Role Tabs -->
+        <div class="role-tabs">
+          <button class="role-tab active-admin" data-tab="admins" onclick="switchRoleTab('admins')">
+            <i class="fa-solid fa-crown"></i>&nbsp; Admin
+          </button>
+          <button class="role-tab" data-tab="staffs" onclick="switchRoleTab('staffs')">
+            <i class="fa-solid fa-user-gear"></i>&nbsp; Staff
+          </button>
+          <button class="role-tab" data-tab="owners" onclick="switchRoleTab('owners')">
+            <i class="fa-solid fa-shield-halved"></i>&nbsp; Owner
+          </button>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div id="panel-admins" class="role-panel active">
+          <div class="role-panel-header">
+            <div class="role-panel-title" style="color:#ef4444;">
+              <i class="fa-solid fa-crown"></i> Danh sách Admin
+            </div>
+            <span class="role-count role-count-admin" id="count-admins">0 tài khoản</span>
+          </div>
+          <div class="role-desc">
+            <strong>Quyền hạn Admin:</strong> Quyền tối cao — duyệt đơn, thêm tiền, quản lý profile cộng đồng, thêm cộng
+            đồng, chỉnh sửa shop, thêm widget, quản lý vai trò.
+          </div>
+          <div class="member-list" id="list-admins"></div>
+          <div class="add-form">
+            <input type="email" id="input-admins" class="add-input" placeholder="Nhập email Admin mới...">
+            <button class="btn-add" onclick="addRole('admins')"><i class="fa-solid fa-plus"></i>&nbsp; Thêm</button>
+          </div>
+        </div>
+
+        <!-- STAFF PANEL -->
+        <div id="panel-staffs" class="role-panel">
+          <div class="role-panel-header">
+            <div class="role-panel-title" style="color:#3b82f6;">
+              <i class="fa-solid fa-user-gear"></i> Danh sách Staff
+            </div>
+            <span class="role-count role-count-staff" id="count-staffs">0 tài khoản</span>
+          </div>
+          <div class="role-desc">
+            <strong>Quyền hạn Staff:</strong> Quản lý profile trong cộng đồng, thêm cộng đồng mới, thêm widget. <span
+              style="color:#ff6b6b;">KHÔNG</span> được duyệt đơn, thêm tiền, chỉnh sửa shop.
+          </div>
+          <div class="member-list" id="list-staffs"></div>
+          <div class="add-form">
+            <input type="email" id="input-staffs" class="add-input" placeholder="Nhập email Staff mới...">
+            <button class="btn-add" onclick="addRole('staffs')"><i class="fa-solid fa-plus"></i>&nbsp; Thêm</button>
+          </div>
+        </div>
+
+        <!-- OWNER PANEL -->
+        <div id="panel-owners" class="role-panel">
+          <div class="role-panel-header">
+            <div class="role-panel-title" style="color:#22c55e;">
+              <i class="fa-solid fa-shield-halved"></i> Danh sách Owner
+            </div>
+            <span class="role-count role-count-owner" id="count-owners">0 tài khoản</span>
+          </div>
+          <div class="role-desc">
+            <strong>Quyền hạn Owner:</strong> Quản lý thành viên trong Clan — chỉ có thể tạo 1 clan và thêm thành viên
+            bằng email. <span style="color:#ff6b6b;">KHÔNG</span> có quyền quản trị khác.
+          </div>
+          <div class="member-list" id="list-owners"></div>
+          <div class="add-form">
+            <input type="email" id="input-owners" class="add-input" placeholder="Nhập email Owner mới...">
+            <button class="btn-add" onclick="addRole('owners')"><i class="fa-solid fa-plus"></i>&nbsp; Thêm</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Firebase Auth - Navbar sync -->
+  <script type="module" src="auth.js"></script>
+</body>
+
+</html>

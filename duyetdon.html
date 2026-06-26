@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GUNSFAKE - Admin duyệt đơn nạp tiền.">
+  <title>Duyệt đơn (Admin) </title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Pacifico&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Oswald', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px 60px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #666;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 20%, rgba(255, 107, 107, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 85% 75%, rgba(255, 165, 0, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 900px;
+      animation: fadeInUp 0.5s ease forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .page-title-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .page-title-text .accent {
+      color: #ff6b6b;
+    }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 107, 107, 0.12);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: #ff6b6b;
+      margin-left: auto;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    /* Access denied */
+    .access-denied {
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .access-denied i {
+      font-size: 52px;
+      color: rgba(255, 107, 107, 0.4);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .access-denied h3 {
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      color: #ff6b6b;
+    }
+
+    .access-denied p {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toolbar-title {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pending-count {
+      background: rgba(255, 193, 66, 0.15);
+      border: 1px solid rgba(255, 193, 66, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 12px;
+      color: #fbc531;
+    }
+
+    .btn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 9px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-refresh {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-refresh:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-approve {
+      background: rgba(81, 207, 102, 0.15);
+      border-color: rgba(81, 207, 102, 0.4);
+      color: #51cf66;
+      font-size: 12px;
+      padding: 7px 14px;
+    }
+
+    .btn-approve:hover {
+      background: rgba(81, 207, 102, 0.3);
+    }
+
+    /* Table */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+    }
+
+    .orders-table th {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      text-align: left;
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.5);
+      white-space: nowrap;
+    }
+
+    .orders-table td {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 14px;
+      vertical-align: middle;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .orders-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .email-cell {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .amount-cell {
+      color: #fbc531;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .time-cell {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 11px;
+    }
+
+    .admin-input {
+      width: 90px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .admin-input:focus {
+      border-color: rgba(81, 207, 102, 0.5);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 0;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .empty-state i {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .empty-state p {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+    }
+
+    /* Message */
+    .msg-area {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      text-align: center;
+      min-height: 22px;
+      margin-bottom: 14px;
+    }
+
+    .text-success {
+      color: #51cf66;
+    }
+
+    .text-error {
+      color: #ff6b6b;
+    }
+
+    /* Loading overlay */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+  </style>
+
+  <script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { doc, getDoc, collection, query, where, getDocs, updateDoc, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { auth, db, getUserRole } from "./auth.js";
+
+    function showMsg(text, isError = false) {
+      const el = document.getElementById('msg-area');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'msg-area ' + (isError ? 'text-error' : 'text-success');
+      setTimeout(() => { if (el) el.textContent = ''; }, 4000);
+    }
+
+    function setLoading(b) {
+      const el = document.getElementById('loading-overlay');
+      if (el) el.style.display = b ? 'flex' : 'none';
+    }
+
+    async function loadOrders() {
+      const tbody = document.getElementById('orders-tbody');
+      const countEl = document.getElementById('pending-count');
+      if (!tbody) return;
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:rgba(255,255,255,0.3);font-family:\'Cascadia Mono\',monospace;font-size:13px;">Đang tải...</td></tr>';
+
+      try {
+        const q = query(collection(db, "topup_orders"), where("status", "==", "pending"));
+        const snap = await getDocs(q);
+        if (countEl) countEl.textContent = snap.size + ' đơn chờ';
+
+        tbody.innerHTML = '';
+        if (snap.empty) {
+          tbody.innerHTML = `
+            <tr><td colspan="5">
+              <div class="empty-state">
+                <i class="fa-solid fa-check-circle" style="color:rgba(81,207,102,0.3);"></i>
+                <p>Không có đơn nào cần duyệt.</p>
+              </div>
+            </td></tr>`;
+          return;
+        }
+
+        snap.forEach(docSnap => {
+          const data = docSnap.data();
+          const id = docSnap.id;
+          const d = new Date(data.timestamp);
+          const timeStr = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+          const rawAmt = data.requestedAmount || 0;
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="email-cell">${data.email}</td>
+            <td class="amount-cell">${(rawAmt / 1000)}k <span style="font-size:11px;color:rgba(255,255,255,0.35);">(${rawAmt.toLocaleString('vi-VN')} VNĐ)</span></td>
+            <td class="time-cell">${timeStr}</td>
+            <td><input type="number" id="inp-${id}" class="admin-input" value="${rawAmt}"></td>
+            <td>
+              <button class="btn btn-approve" onclick="window.approveOrder('${id}', '${data.uid}')">
+                <i class="fa-solid fa-check"></i> Duyệt
+              </button>
+            </td>`;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#ff6b6b;text-align:center;font-family:\'Cascadia Mono\',monospace;padding:16px;">Lỗi tải dữ liệu: ' + e.message + '</td></tr>';
+      }
+    }
+
+    window.approveOrder = async function (orderId, uid) {
+      const inputEl = document.getElementById('inp-' + orderId);
+      if (!inputEl) return;
+      const addAmt = parseInt(inputEl.value);
+      if (isNaN(addAmt) || addAmt <= 0) { showMsg('Số tiền không hợp lệ!', true); return; }
+
+      if (!confirm(`Cộng ${addAmt.toLocaleString('vi-VN')} VNĐ cho user này?`)) return;
+
+      setLoading(true);
+      try {
+        const userRef = doc(db, "users", uid);
+        const userDoc = await getDoc(userRef);
+        let currBal = 0;
+        if (userDoc.exists() && userDoc.data().balance) currBal = userDoc.data().balance;
+
+        await updateDoc(userRef, { balance: currBal + addAmt });
+        await updateDoc(doc(db, "topup_orders", orderId), { status: "approved", approvedAt: new Date().toISOString() });
+
+        showMsg('✓ Đã duyệt và cộng tiền thành công!');
+        loadOrders();
+      } catch (e) {
+        showMsg('Lỗi: ' + e.message, true);
+      }
+      setLoading(false);
+    };
+
+    window.refreshOrders = function () { loadOrders(); };
+
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const role = await getUserRole(user.email);
+          if (role === 'admin') {
+            document.getElementById('access-denied').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+            loadOrders();
+            return;
+          }
+        }
+        document.getElementById('access-denied').style.display = 'block';
+        document.getElementById('admin-content').style.display = 'none';
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="page-header">
+      <a href="taikhoan.html" class="back-btn" title="Quay lại tài khoản">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="page-title-text">Duyệt <span class="accent">Đơn</span></div>
+      <div class="admin-badge">
+        <i class="fa-solid fa-user-shield"></i> Admin Only
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <div id="loading-overlay" class="loading-overlay"><span>ĐANG XỬ LÝ...</span></div>
+
+      <!-- Access denied -->
+      <div id="access-denied" class="access-denied">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Truy cập bị từ chối</h3>
+        <p>Chỉ quản trị viên mới có thể truy cập trang này.</p>
+      </div>
+
+      <!-- Admin content -->
+      <div id="admin-content" style="display:none;">
+        <div class="toolbar">
+          <div>
+            <div class="toolbar-title">
+              <i class="fa-solid fa-clock" style="color:#fbc531;"></i>&nbsp; Đơn Chờ Duyệt
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="pending-count" id="pending-count">0 đơn chờ</span>
+            <button class="btn btn-refresh" onclick="refreshOrders()">
+              <i class="fa-solid fa-rotate-right"></i>&nbsp; Làm mới
+            </button>
+          </div>
+        </div>
+
+        <div id="msg-area" class="msg-area"></div>
+
+        <div class="table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Email người dùng</th>
+                <th>Số tiền yêu cầu</th>
+                <th>Thời gian</th>
+                <th>Số tiền cộng</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+              <tr>
+                <td colspan="5"
+                  style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);font-family:'Cascadia Mono',monospace;">
+                  Đang tải...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <script src="global-loading.js"></script>
+</body>
+
+</html>

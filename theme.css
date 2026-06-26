@@ -1,0 +1,435 @@
+/* ===== LIGHT MODE TOGGLE ===== */
+.nav-theme-toggle {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+  transition: color 0.2s;
+  margin-left: 4px;
+}
+
+.nav-theme-toggle:hover {
+  color: #fff;
+}
+
+/* ===== LIGHT MODE STYLES ===== */
+body.light-mode {
+  background: #f4f4f5;
+  color: #18181b;
+}
+body.light-mode .top-nav,
+body.light-mode .bottom-bar {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+body.light-mode .nav-links a {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .nav-links a:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .nav-links a.active {
+  color: #000;
+  background: rgba(0, 0, 0, 0.08);
+}
+body.light-mode .nav-account-text {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .nav-account-text:hover {
+  color: #000;
+}
+body.light-mode .nav-close, 
+body.light-mode .nav-theme-toggle {
+  color: rgba(0, 0, 0, 0.4);
+}
+body.light-mode .nav-close:hover, 
+body.light-mode .nav-theme-toggle:hover {
+  color: #000;
+}
+body.light-mode .nav-logo {
+  background: linear-gradient(135deg, #e4e4e7, #f4f4f5);
+  color: #18181b;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+body.light-mode .nav-avatar {
+  background: linear-gradient(135deg, #e4e4e7, #f4f4f5);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #18181b;
+}
+body.light-mode .nav-avatar:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+body.light-mode .music-name {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .btn-support {
+  border-color: rgba(0, 0, 0, 0.2);
+  color: rgba(0, 0, 0, 0.7);
+}
+body.light-mode .btn-support:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.4);
+  color: #000;
+}
+body.light-mode .hero-title-bg,
+body.light-mode .hero-desc-box {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+body.light-mode .hero-desc-box p {
+  color: rgba(0, 0, 0, 0.7);
+}
+body.light-mode .section-text p {
+  color: rgba(0, 0, 0, 0.7);
+}
+body.light-mode .section-divider,
+body.light-mode .footer-divider {
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+}
+body.light-mode .contact-form input,
+body.light-mode .contact-form textarea {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #18181b;
+}
+body.light-mode .contact-form input::placeholder,
+body.light-mode .contact-form textarea::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+body.light-mode .contact-form input:focus,
+body.light-mode .contact-form textarea:focus {
+  border-color: rgba(0, 0, 0, 0.3);
+  background: #fff;
+}
+body.light-mode .btn-submit {
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #18181b;
+}
+body.light-mode .btn-submit:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.4);
+}
+body.light-mode .footer-contact p,
+body.light-mode .footer-text {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .footer-social a {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .footer-social a:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #000;
+  border-color: rgba(0, 0, 0, 0.3);
+}
+body.light-mode .privacy-link {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .privacy-link::after {
+  background: #000;
+}
+body.light-mode .privacy-link:hover {
+  color: #000;
+}
+body.light-mode .modal-box,
+body.light-mode .privacy-modal,
+body.light-mode .consent-modal,
+body.light-mode .shop-modal {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15), 0 0 60px rgba(0, 0, 0, 0.05);
+}
+body.light-mode .privacy-modal-header,
+body.light-mode .shop-modal-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+body.light-mode .privacy-modal-title,
+body.light-mode .shop-modal-title,
+body.light-mode .shop-item-title {
+  color: #18181b;
+}
+body.light-mode .privacy-text,
+body.light-mode .privacy-list li,
+body.light-mode .consent-desc,
+body.light-mode .shop-item-desc {
+  color: rgba(0, 0, 0, 0.7);
+}
+body.light-mode .privacy-section-title {
+  color: #18181b;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+body.light-mode .privacy-modal-close,
+body.light-mode .modal-close,
+body.light-mode .shop-modal-close {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.5);
+}
+body.light-mode .privacy-modal-close:hover,
+body.light-mode .modal-close:hover,
+body.light-mode .shop-modal-close:hover {
+  color: #000;
+  background: rgba(255, 107, 107, 0.1);
+}
+body.light-mode .consent-checkboxes {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .consent-label {
+  color: rgba(0, 0, 0, 0.8);
+}
+body.light-mode .btn-consent.decline {
+  background: rgba(0, 0, 0, 0.05);
+  color: rgba(0, 0, 0, 0.7);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+body.light-mode .btn-consent.decline:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #000;
+}
+body.light-mode .form-label {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .form-control {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #18181b;
+}
+body.light-mode .form-control:focus {
+  border-color: rgba(0, 0, 0, 0.4);
+}
+body.light-mode .widget-row,
+body.light-mode .shop-item,
+body.light-mode .clan-item,
+body.light-mode .post-card {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .widget-title,
+body.light-mode .shop-category-title,
+body.light-mode .clan-title,
+body.light-mode .post-title {
+  color: #18181b;
+}
+body.light-mode .widget-desc,
+body.light-mode .shop-item-price,
+body.light-mode .clan-desc,
+body.light-mode .post-content {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .widget-btn,
+body.light-mode .btn-buy,
+body.light-mode .btn-join {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #18181b;
+}
+body.light-mode .widget-btn:hover,
+body.light-mode .btn-buy:hover,
+body.light-mode .btn-join:hover {
+  background: #000;
+  color: #fff;
+}
+body.light-mode .widget-nav-btn {
+  color: rgba(0, 0, 0, 0.4);
+}
+body.light-mode .widget-nav-btn:hover {
+  color: #000;
+}
+
+/* ADDING CLASSES FOR OTHER PAGES */
+
+/* congdong.html */
+body.light-mode .community-card {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .community-card:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+body.light-mode .card-name { color: #18181b; }
+body.light-mode .card-desc { color: rgba(0, 0, 0, 0.6); }
+body.light-mode .card-arrow {
+  color: rgba(0, 0, 0, 0.4);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+body.light-mode .card-arrow:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+/* shop.html */
+body.light-mode .page-header h1 { color: #18181b; }
+body.light-mode .page-header p { color: rgba(0, 0, 0, 0.6); }
+body.light-mode .product-card {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+body.light-mode .product-card:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+body.light-mode .product-info { border-color: rgba(0, 0, 0, 0.08); }
+body.light-mode .product-name,
+body.light-mode .product-price { color: #18181b; }
+body.light-mode .product-note { color: rgba(0, 0, 0, 0.6); }
+body.light-mode .sort-select {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #18181b;
+}
+body.light-mode .sort-select option { background: #fff; color: #000; }
+body.light-mode .admin-modal,
+body.light-mode .buy-modal,
+body.light-mode .create-modal,
+body.light-mode .buy-success-box,
+body.light-mode .confirm-box,
+body.light-mode .clan-modal-box,
+body.light-mode .guidebook-box,
+body.light-mode .guide-edit-box,
+body.light-mode .verify-box {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+}
+body.light-mode .buy-modal-header h3,
+body.light-mode .admin-modal h3,
+body.light-mode .create-modal h3,
+body.light-mode .success-title,
+body.light-mode .confirm-title,
+body.light-mode .clan-modal-box h3,
+body.light-mode .guidebook-title,
+body.light-mode .guide-edit-box h3 {
+  color: #18181b;
+}
+body.light-mode .buy-label,
+body.light-mode .admin-modal .form-group label,
+body.light-mode .create-modal .form-group label,
+body.light-mode .confirm-desc,
+body.light-mode .form-label,
+body.light-mode .add-player-field label {
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light-mode .buy-input,
+body.light-mode .buy-textarea,
+body.light-mode .admin-modal .form-group input,
+body.light-mode .admin-modal .form-group select,
+body.light-mode .admin-modal .form-group textarea,
+body.light-mode .create-modal .form-group input,
+body.light-mode .create-modal .form-group select,
+body.light-mode .create-modal .form-group textarea,
+body.light-mode .form-control,
+body.light-mode .clan-add-input,
+body.light-mode .add-player-field input,
+body.light-mode .add-player-field select,
+body.light-mode .guide-textarea {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #18181b;
+}
+body.light-mode .qty-control {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+body.light-mode .qty-btn {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #18181b;
+}
+body.light-mode .qty-btn:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+body.light-mode .buy-submit-btn,
+body.light-mode .btn-submit,
+body.light-mode .btn-confirm-delete,
+body.light-mode .btn-guide-save {
+  color: #000;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* clan.html */
+body.light-mode .clan-card {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+body.light-mode .clan-card:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.04);
+}
+body.light-mode .clan-name,
+body.light-mode .leaderboard-title,
+body.light-mode .clan-header-title { color: #18181b; }
+body.light-mode .clan-members-title { color: rgba(0, 0, 0, 0.5); }
+body.light-mode .clan-member-item {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .lb-table th { color: #18181b; }
+body.light-mode .lb-table td { color: rgba(0, 0, 0, 0.7); }
+body.light-mode .player-name-cell span { color: #18181b; }
+body.light-mode .top-clan-row {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .top-clan-name { font-weight: 600; }
+body.light-mode .top-clan-owner { color: rgba(0, 0, 0, 0.6); }
+body.light-mode .stage-col-title { color: #18181b; }
+body.light-mode .stage-player-card {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .stage-player-name span { color: #18181b; }
+body.light-mode .guidebook-header,
+body.light-mode .guidebook-tabs,
+body.light-mode .guidebook-admin-bar {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+body.light-mode .guidebook-tab { color: rgba(0, 0, 0, 0.5); }
+body.light-mode .guidebook-tab.active {
+  color: #18181b;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+body.light-mode .guidebook-content { color: #18181b; }
+
+/* xacthuc.html */
+body.light-mode .profile-card {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+body.light-mode .profile-card:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+body.light-mode .pc-name { color: #18181b; }
+body.light-mode .pc-note { color: rgba(0, 0, 0, 0.6); }
+body.light-mode .btn-circle {
+  color: #18181b;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+body.light-mode .btn-circle:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+body.light-mode .roblox-box {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+body.light-mode .tab-btn {
+  color: rgba(0,0,0,0.6);
+  border-color: rgba(0,0,0,0.2);
+}
+body.light-mode .tab-btn.active {
+  background: #18181b;
+  color: #fff;
+}
+body.light-mode .tab-btn:hover:not(.active) {
+  background: rgba(0,0,0,0.05);
+}

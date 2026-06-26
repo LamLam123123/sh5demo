@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GUNSFAKE - Admin thêm tiền thủ công cho khách.">
+  <title>Thêm Tiền (Admin) </title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Pacifico&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Oswald', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #666;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 70% 20%, rgba(130, 100, 255, 0.09) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255, 107, 107, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 500px;
+      animation: fadeInUp 0.5s ease forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .page-title-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .page-title-text .accent {
+      color: #8b5cf6;
+    }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 11px;
+      color: #a78bfa;
+      margin-left: auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    /* Access denied */
+    .access-denied {
+      text-align: center;
+      padding: 50px 0;
+    }
+
+    .access-denied i {
+      font-size: 52px;
+      color: rgba(255, 107, 107, 0.4);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .access-denied h3 {
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      color: #ff6b6b;
+    }
+
+    .access-denied p {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Icon header */
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #a78bfa;
+      margin-bottom: 22px;
+    }
+
+    .card-subtitle {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 8px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #fff;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: rgba(139, 92, 246, 0.6);
+      background: rgba(139, 92, 246, 0.06);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Quick amounts */
+    .quick-amounts {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-chip {
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 12px;
+      color: #a78bfa;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-chip:hover {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 13px 30px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #9d6ef8, #7c3aed);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.45);
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin: 24px 0;
+    }
+
+    /* History / result */
+    .result-box {
+      display: none;
+      background: rgba(81, 207, 102, 0.08);
+      border: 1px solid rgba(81, 207, 102, 0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.7;
+    }
+
+    .result-box .result-title {
+      color: #51cf66;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Message */
+    .msg-area {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      text-align: center;
+      min-height: 22px;
+      margin-bottom: 14px;
+    }
+
+    .text-success {
+      color: #51cf66;
+    }
+
+    .text-error {
+      color: #ff6b6b;
+    }
+
+    /* Loading overlay */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+  </style>
+
+  <script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { doc, collection, query, where, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { auth, db, getUserRole } from "./auth.js";
+
+    function showMsg(text, isError = false) {
+      const el = document.getElementById('msg-area');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'msg-area ' + (isError ? 'text-error' : 'text-success');
+    }
+
+    function setLoading(b) {
+      const el = document.getElementById('loading-overlay');
+      if (el) el.style.display = b ? 'flex' : 'none';
+    }
+
+    window.handleAddMoney = async function () {
+      if (!auth || !auth.currentUser) return;
+      const role = await getUserRole(auth.currentUser.email);
+      if (role !== 'admin') return;
+
+      const emailInput = document.getElementById('target-email').value.trim();
+      const amountInput = parseInt(document.getElementById('add-amount').value);
+
+      if (!emailInput) return showMsg('Vui lòng nhập email!', true);
+      if (isNaN(amountInput) || amountInput <= 0) return showMsg('Vui lòng nhập số tiền hợp lệ!', true);
+
+      setLoading(true);
+      try {
+        const q = query(collection(db, "users"), where("email", "==", emailInput));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          showMsg('Không tìm thấy người dùng với email này!', true);
+          setLoading(false);
+          return;
+        }
+
+        let targetUid = null, currBal = 0, targetName = '';
+        snap.forEach(docSnap => {
+          targetUid = docSnap.id;
+          const d = docSnap.data();
+          if (d.balance) currBal = d.balance;
+          if (d.displayName) targetName = d.displayName;
+        });
+
+        if (targetUid) {
+          const newBal = currBal + amountInput;
+          await updateDoc(doc(db, "users", targetUid), { balance: newBal });
+
+          // Show result box
+          const resultBox = document.getElementById('result-box');
+          if (resultBox) {
+            resultBox.style.display = 'block';
+            document.getElementById('res-name').textContent = targetName || emailInput;
+            document.getElementById('res-email').textContent = emailInput;
+            document.getElementById('res-added').textContent = amountInput.toLocaleString('vi-VN') + ' VNĐ';
+            document.getElementById('res-new-bal').textContent = newBal.toLocaleString('vi-VN') + ' VNĐ';
+          }
+
+          showMsg('✓ Đã thêm tiền thành công!');
+          document.getElementById('target-email').value = '';
+          document.getElementById('add-amount').value = '';
+
+          if (auth.currentUser && targetUid === auth.currentUser.uid) {
+            // self-top up, could refresh
+          }
+        }
+      } catch (e) {
+        showMsg('Lỗi: ' + e.message, true);
+      }
+      setLoading(false);
+    };
+
+    // Quick amount chips
+    window.setAmount = function (val) {
+      const el = document.getElementById('add-amount');
+      if (el) el.value = val;
+    };
+
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const role = await getUserRole(user.email);
+          if (role === 'admin') {
+            document.getElementById('access-denied').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+            return;
+          }
+        }
+        document.getElementById('access-denied').style.display = 'block';
+        document.getElementById('admin-content').style.display = 'none';
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="page-header">
+      <a href="taikhoan.html" class="back-btn" title="Quay lại tài khoản">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="page-title-text">Thêm <span class="accent">Tiền</span></div>
+      <div class="admin-badge">
+        <i class="fa-solid fa-user-shield"></i> Admin Only
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <div id="loading-overlay" class="loading-overlay"><span>ĐANG XỬ LÝ...</span></div>
+
+      <!-- Access denied -->
+      <div id="access-denied" class="access-denied">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Truy cập bị từ chối</h3>
+        <p>Chỉ quản trị viên mới có thể truy cập trang này.</p>
+      </div>
+
+      <!-- Admin content -->
+      <div id="admin-content" style="display:none;">
+        <div class="card-icon">
+          <i class="fa-solid fa-coins"></i>
+        </div>
+        <p class="card-subtitle">Thêm tiền thủ công vào tài khoản của người dùng bất kỳ thông qua email.</p>
+
+        <!-- Result box -->
+        <div id="result-box" class="result-box">
+          <div class="result-title"><i class="fa-solid fa-circle-check"></i> Giao dịch thành công</div>
+          <div>Người dùng: <strong id="res-name"></strong></div>
+          <div>Email: <strong id="res-email" style="color:rgba(255,255,255,0.6);font-size:12px;"></strong></div>
+          <div>Số tiền đã thêm: <strong style="color:#51cf66;" id="res-added"></strong></div>
+          <div>Số dư mới: <strong style="color:#fbc531;" id="res-new-bal"></strong></div>
+        </div>
+
+        <!-- Message -->
+        <div id="msg-area" class="msg-area"></div>
+
+        <!-- Form -->
+        <div class="form-group">
+          <label class="form-label" for="target-email">Email người nhận</label>
+          <input type="email" id="target-email" class="form-control" placeholder="nguoidung@gmail.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="add-amount">Số tiền cần thêm (VNĐ)</label>
+          <input type="number" id="add-amount" class="form-control" placeholder="VD: 50000">
+          <div class="quick-amounts">
+            <button class="quick-chip" onclick="setAmount(10000)">10k</button>
+            <button class="quick-chip" onclick="setAmount(20000)">20k</button>
+            <button class="quick-chip" onclick="setAmount(50000)">50k</button>
+            <button class="quick-chip" onclick="setAmount(100000)">100k</button>
+            <button class="quick-chip" onclick="setAmount(200000)">200k</button>
+            <button class="quick-chip" onclick="setAmount(500000)">500k</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="btn btn-primary" onclick="handleAddMoney()">
+          <i class="fa-solid fa-coins"></i>&nbsp; Thêm tiền ngay
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+  <script src="global-loading.js"></script>
+</body>
+
+</html>

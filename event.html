@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GUNSFAKE - Silver Hat 5 Community - Sự kiện">
+  <title>Event</title>
+  <link rel="icon" type="image/jpeg" href="sh5.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Oswald:wght@200..700&family=Pacifico&family=Playwrite+VN:wght@100..400&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Oswald', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #666;
+    }
+
+    /* ===== TOP NAVBAR (Fixed) ===== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1000;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #333, #555);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-bell {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+
+    .nav-bell:hover {
+      color: #fff;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: #ff4444;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .nav-account-text {
+      font-family: 'Playwrite VN', cursive;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nav-account-text:hover {
+      color: #fff;
+    }
+
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #444, #666);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .nav-avatar:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: scale(1.08);
+    }
+
+    .nav-theme-toggle {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 16px;
+      transition: color 0.2s;
+      margin-left: 4px;
+    }
+
+    .nav-theme-toggle:hover {
+      color: #fff;
+    }
+
+    /* ===== BOTTOM BAR (Fixed) ===== */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1000;
+    }
+
+    .bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .music-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: conic-gradient(#333, #555, #333);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin-disc 4s linear infinite;
+      position: relative;
+    }
+
+    .music-disc::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #000;
+      position: absolute;
+    }
+
+    @keyframes spin-disc {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .music-name {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-support {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-support:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+      color: #fff;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      padding-top: 56px;
+      padding-bottom: 52px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      text-align: center;
+      padding: 60px 40px 20px 40px;
+    }
+
+    .page-header h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      animation: fadeInDown 0.6s ease forwards;
+    }
+
+    .page-header p {
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.4);
+      animation: fadeInDown 0.6s ease 0.15s forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== EVENT IMAGE - Góc trái sát lề ===== */
+    .event-image-wrapper {
+      position: fixed;
+      bottom: 52px;
+      /* Nằm trên bottom-bar */
+      left: 0;
+      z-index: 500;
+      /* Đã bỏ pointer-events: none để có thể click và hover được */
+    }
+
+    .event-image-wrapper img {
+      max-height: 280px;
+      width: auto;
+      transform: scaleX(-1);
+      /* Lật ngược ảnh */
+      filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+      display: none;
+      /* Ẩn hết, JS sẽ bật 1 ảnh ngẫu nhiên */
+      cursor: pointer;
+      transition: filter 0.3s;
+    }
+
+    .event-image-wrapper img.active {
+      display: block;
+    }
+
+    /* Khi hover vào ảnh sẽ hơi tối lại */
+    .event-image-wrapper img:hover {
+      filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5)) brightness(0.7);
+    }
+
+    /* ===== CHAT BUBBLE ===== */
+    .event-chat-bubble {
+      position: absolute;
+      bottom: 60%;
+      left: 90%;
+      /* Hiện thị lệch sang phải so với ảnh */
+      background: rgba(255, 255, 255, 0.95);
+      color: #000;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      font-family: 'Cascadia Mono', monospace;
+      font-size: 13px;
+      width: 220px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(10px) scale(0.9);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+
+    /* Mũi tên trỏ vào ảnh của chat bubble */
+    .event-chat-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: -8px;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 8px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .event-image-wrapper.show-chat .event-chat-bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    body.light-mode .event-chat-bubble {
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+    }
+
+    body.light-mode .event-chat-bubble::before {
+      border-right-color: rgba(0, 0, 0, 0.85);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .nav-links {
+        overflow-x: auto;
+        white-space: nowrap;
+        max-width: 140px;
+        padding-bottom: 2px;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .nav-right {
+        flex-shrink: 0;
+      }
+
+      .bottom-left {
+        display: none !important;
+      }
+
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .event-image-wrapper img {
+        max-height: 180px;
+      }
+    }
+  </style>
+  <script src="global-loading.js"></script>
+  <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <nav class="top-nav" id="top-nav">
+    <div class="nav-left">
+      <a href="index.html">
+        <div class="nav-logo" id="nav-logo">
+          <i class="fa-solid fa-house"></i>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="congdong.html" id="link-congdong">Cộng đồng</a>
+        <a href="shop.html" id="link-shop">Shop</a>
+        <a href="xacthuc.html" id="link-xacthuc">Xác thực</a>
+        <a href="clan.html" id="link-clan">Clan</a>
+        <a href="event.html" id="link-event" class="active">Sự kiện</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <!-- Chuông thông báo -->
+      <div class="nav-bell" id="nav-bell" onclick="window.location.href='taikhoan.html#notifications'"
+        title="Thông báo">
+        <i class="fa-solid fa-bell"></i>
+        <span class="bell-badge" id="bell-badge"></span>
+      </div>
+      <a href="taikhoan.html" class="nav-account-text" id="link-taikhoan">Tài khoản</a>
+      <a href="taikhoan.html">
+        <div class="nav-avatar" id="nav-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      </a>
+
+      <div class="nav-theme-toggle" id="theme-toggle" title="Light/Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Coming Soon...</h1>
+      <p>Sự kiện sắp được cập nhật, hãy chờ đón nhé!</p>
+    </div>
+
+  </main>
+
+  <!-- ===== ẢNH Ở GÓC TRÁI SÁT LỀ MÀN HÌNH ===== -->
+  <div class="event-image-wrapper" id="event-wrapper">
+    <!-- Chat Bubble (bong bóng chat) -->
+    <div class="event-chat-bubble" id="event-chat-bubble">
+      <span id="event-chat-text">...</span>
+    </div>
+
+    <!-- DÁN LINK ẢNH VÀO src="" BÊN DƯỚI -->
+    <img src="hj.png" alt="Event Image">
+    <img src="hj1.png" alt="Event Image">
+    <img src="hj2.png" alt="Event Image">
+    <img src="hj3.png" alt="Event Image">
+    <img src="hj4.png" alt="Event Image">
+    <img src="hj5.png" alt="Event Image">
+    <img src="hj6.png" alt="Event Image">
+    <img src="hj7.png" alt="Event Image">
+    <img src="hj8.png" alt="Event Image">
+    <img src="hj9.png" alt="Event Image">
+    <img src="hj10.png" alt="Event Image">
+    <img src="hj11.png" alt="Event Image">
+    <img src="hj12.png" alt="Event Image">
+    <img src="hj13.png" alt="Event Image">
+    <img src="hj14.png" alt="Event Image">
+    <img src="hj15.png" alt="Event Image">
+    <img src="hj16.png" alt="Event Image">
+    <img src="hj17.png" alt="Event Image">
+    <img src="hj18.png" alt="Event Image">
+    <img src="hj19.png" alt="Event Image">
+    <img src="hj20.png" alt="Event Image">
+  </div>
+
+  <!-- ===== BOTTOM BAR ===== -->
+  <div class="bottom-bar">
+    <div class="bottom-left">
+      <div class="music-disc"></div>
+      <span class="music-name"></span>
+    </div>
+    <div class="bottom-right">
+
+    </div>
+  </div>
+
+  <script type="module" src="auth.js"></script>
+  <script type="module" src="notif-popup.js"></script>
+  <script src="theme.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const wrapper = document.getElementById('event-wrapper');
+      const images = wrapper.querySelectorAll('img');
+      const chatText = document.getElementById('event-chat-text');
+
+      // BẠN THÊM HOẶC SỬA CÁC CÂU THOẠI Ở ĐÂY NHÉ:
+      const chatMessages = [
+        "Xin chào! Sự kiện đang được chuẩn bị nhé.",
+        "Bạn đợi nha, sắp có bất ngờ rồi!",
+        "Có vẻ bạn hóng sự kiện lắm nhỉ?",
+        "Chưa có sự kiện đâu, quay lại sau nha ~",
+        "Đừng chọt tôi nữa",
+        "SH5 chào bạn nha!",
+        "Hôm nay bạn thấy thế nào?"
+      ];
+
+      // Random ảnh khi load trang
+      if (images.length > 0) {
+        // Lấy danh sách các ảnh có src hợp lệ (bỏ qua những ảnh chưa gắn link)
+        const validImages = Array.from(images).filter(img => img.getAttribute('src') !== '');
+
+        if (validImages.length > 0) {
+          const randomIndex = Math.floor(Math.random() * validImages.length);
+          const chosenImg = validImages[randomIndex];
+
+          // Bật ảnh ngẫu nhiên
+          chosenImg.classList.add('active');
+
+          // Nếu ảnh đó không tồn tại trong thư mục (bị lỗi hiển thị) -> Trở về ảnh 1 mặc định
+          chosenImg.onerror = () => {
+            chosenImg.classList.remove('active');
+            validImages[0].classList.add('active'); // fallback về hj.png
+          };
+
+          // Dành cho trường hợp ảnh đã kịp load lỗi trước khi chạy script
+          if (chosenImg.complete && chosenImg.naturalHeight === 0) {
+            chosenImg.classList.remove('active');
+            validImages[0].classList.add('active');
+          }
+
+        } else {
+          // Fallback nếu không có ảnh nào có link
+          images[0].classList.add('active');
+        }
+      }
+
+      let chatTimeout;
+
+      // Xử lý click hiện chat bubble
+      wrapper.addEventListener('click', (e) => {
+        if (e.target.tagName === 'IMG') {
+          // Bật bong bóng chat
+          wrapper.classList.add('show-chat');
+
+          // Random 1 câu thoại từ mảng chatMessages
+          const randomMsg = chatMessages[Math.floor(Math.random() * chatMessages.length)];
+          chatText.textContent = randomMsg;
+
+          // Reset bộ đếm thời gian để chat tự ẩn sau 4 giây
+          clearTimeout(chatTimeout);
+          chatTimeout = setTimeout(() => {
+            wrapper.classList.remove('show-chat');
+          }, 4000);
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
