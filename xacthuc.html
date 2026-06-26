@@ -920,7 +920,7 @@
     };
 
     // Helper: Check if running on Vercel (production) or localhost
-    const isOnVercel = !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1') && !window.location.protocol.startsWith('file');
+    const isOnVercel = window.location.hostname.includes('vercel.app') || window.location.hostname === 'sh5.com';
 
     // Helper: fetch Roblox API qua Vercel proxy (khi đã deploy)
     async function fetchViaVercelProxy(action, options = {}) {
